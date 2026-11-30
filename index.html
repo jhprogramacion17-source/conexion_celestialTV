@@ -94,6 +94,7 @@
           <li><a href="./pages/testimonios.html" class="nav-link" id="nav-testimonios">Testimonios</a></li>
           <li><a href="./pages/esperanza.html" class="nav-link" id="nav-esperanza">Esperanza</a></li>
           <li><a href="./pages/programas.html" class="nav-link" id="nav-programas">Programas</a></li>
+          <li><a href="./pages/gratitud.html" class="nav-link" id="nav-gratitud">31 Ventanas</a></li>
           <li><a href="./pages/donaciones.html" class="nav-link" id="nav-donaciones">Donaciones</a></li>
         </ul>
 
@@ -540,6 +541,7 @@
             <li><a href="./pages/testimonios.html" class="footer__link">Testimonios</a></li>
             <li><a href="./pages/esperanza.html" class="footer__link">Esperanza</a></li>
             <li><a href="./pages/programas.html" class="footer__link">Programas</a></li>
+            <li><a href="./pages/gratitud.html" class="footer__link">31 Ventanas</a></li>
             <li><a href="./pages/donaciones.html" class="footer__link">Donaciones</a></li>
           </ul>
         </nav>
@@ -589,7 +591,11 @@
         <p class="footer__copy">
           &copy; 2024 Conexión Celestial TV · Todos los derechos reservados.
         </p>
-        <p class="footer__verse">"Todo lo puedo en Cristo que me fortalece." — Filipenses 4:13</p>
+        <nav class="footer__legal" aria-label="Información legal">
+          <a href="./pages/privacidad.html" class="footer__legal-link">Política de Privacidad</a>
+          <span class="footer__legal-sep" aria-hidden="true">·</span>
+          <a href="./pages/terminos.html" class="footer__legal-link">Términos y Condiciones</a>
+        </nav>
       </div>
     </div>
   </footer>
@@ -643,7 +649,8 @@
               Edad <span class="required" aria-hidden="true">*</span>
             </label>
             <input type="number" id="prayer-edad" name="edad" class="form-control" placeholder="Ej: 35" min="1"
-              max="120" required aria-required="true" />
+              max="120" required aria-required="true" aria-describedby="prayer-edad-note" />
+            <p class="form-helper-note" id="prayer-edad-note">Si eres menor de 18 años, necesitas autorización de tu padre, madre o representante legal.</p>
           </div>
           <div class="form-group">
             <label class="form-label" for="prayer-estado-civil">
@@ -674,7 +681,8 @@
           </label>
           <textarea id="prayer-peticion" name="peticion" class="form-control"
             placeholder="Cuéntanos por qué necesitas oración. Recuerda que este mensaje es confidencial y será tratado con amor y respeto..."
-            required aria-required="true" rows="5"></textarea>
+            required aria-required="true" rows="5" aria-describedby="prayer-peticion-note"></textarea>
+          <p class="form-helper-note" id="prayer-peticion-note">No estás obligado a compartir datos sensibles (salud, familia, etc.). Comparte solo lo que desees.</p>
         </div>
 
         <!-- Acompañamiento -->
@@ -703,6 +711,19 @@
           </label>
           <input type="tel" id="prayer-telefono" name="telefono" class="form-control" placeholder="+57 300 000 0000"
             autocomplete="tel" aria-required="true" />
+        </div>
+
+        <!-- Autorización de tratamiento de datos y términos -->
+        <div class="form-group form-group--checkbox">
+          <div class="checkbox-option">
+            <input type="checkbox" id="prayer-acepto" name="aceptoTerminos" class="form-checkbox" required
+              aria-required="true" />
+            <label for="prayer-acepto" class="checkbox-label">
+              He leído y acepto la <a href="./pages/privacidad.html" target="_blank" rel="noopener">Política de
+                Tratamiento de Datos Personales</a> y los <a href="./pages/terminos.html" target="_blank"
+                rel="noopener">Términos y Condiciones</a> <span class="required" aria-hidden="true">*</span>
+            </label>
+          </div>
         </div>
 
         <button type="submit" class="btn btn-primary btn-lg" id="prayer-submit"

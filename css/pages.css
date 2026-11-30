@@ -1545,3 +1545,980 @@
 .donacion-box strong {
   color: var(--color-secondary);
 }
+
+/* ===== PÁGINAS LEGALES ===== */
+.legal-page {
+  background: #FDFBF7;
+  padding-top: calc(var(--navbar-h) + var(--space-12));
+  padding-bottom: var(--space-20);
+  min-height: 75vh;
+}
+
+.legal-header {
+  max-width: 780px;
+  margin-inline: auto;
+  margin-bottom: var(--space-10);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid rgba(197, 155, 39, 0.4);
+  text-align: center;
+}
+
+.legal-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 4vw, 2.75rem);
+  font-weight: 700;
+  color: var(--color-secondary);
+  line-height: 1.2;
+  margin-bottom: var(--space-3);
+}
+
+.legal-updated {
+  display: inline-block;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.legal-layout {
+  max-width: 780px;
+  margin-inline: auto;
+}
+
+.legal-content {
+  max-width: 780px;
+  width: 100%;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  box-shadow: var(--shadow-sm);
+  line-height: 1.75;
+  color: var(--color-text);
+}
+
+.legal-section {
+  scroll-margin-top: calc(var(--navbar-h) + 24px);
+  margin-bottom: var(--space-8);
+}
+
+.legal-section:last-of-type {
+  margin-bottom: var(--space-6);
+}
+
+.legal-section h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  font-weight: 700;
+  color: var(--color-secondary);
+  padding-bottom: var(--space-2);
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid rgba(197, 155, 39, 0.55);
+  scroll-margin-top: calc(var(--navbar-h) + 24px);
+}
+
+.legal-section p {
+  line-height: 1.75;
+  margin-bottom: var(--space-3);
+  color: #1E293B;
+}
+
+.legal-section p:last-child {
+  margin-bottom: 0;
+}
+
+.legal-section a {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 600;
+}
+
+.legal-section a:hover {
+  color: var(--color-secondary);
+}
+
+.legal-list {
+  list-style: none;
+  padding-left: 0;
+  margin-block: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.legal-list li {
+  position: relative;
+  padding-left: 1.35rem;
+  line-height: 1.75;
+  color: #1E293B;
+}
+
+.legal-list li::before {
+  content: '';
+  position: absolute;
+  left: 0.25rem;
+  top: 0.72em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.pendiente {
+  background: #FEF3C7;
+  color: #78350F;
+  border: 1px dashed #D97706;
+  border-radius: 4px;
+  padding: 0.08em 0.38em;
+  font-weight: 600;
+}
+
+.legal-actions {
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.legal-back-top {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+/* Avisos y casilla de autorización en formularios */
+.form-helper-note {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  margin-top: 0.2rem;
+}
+
+.form-group--checkbox {
+  margin-top: var(--space-2);
+}
+
+.checkbox-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.form-checkbox {
+  width: 18px;
+  height: 18px;
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.form-checkbox.field--error {
+  outline: 2px solid var(--color-error);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.checkbox-label {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  line-height: 1.55;
+  cursor: pointer;
+}
+
+.checkbox-label a {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+.checkbox-label a:hover {
+  color: var(--color-secondary);
+}
+
+@media print {
+  .navbar,
+  .skip-link,
+  .footer,
+  .legal-actions {
+    display: none !important;
+  }
+
+  .legal-page {
+    background: #FFFFFF;
+    padding: 0;
+    min-height: auto;
+  }
+
+  .legal-layout {
+    max-width: 100%;
+  }
+
+  .legal-content {
+    max-width: 100%;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .legal-section h2 {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+}
+
+
+/* ===== 31 VENTANAS DE GRATITUD ===== */
+
+.gratitud-page {
+  background: #FDFBF7;
+  min-height: 100vh;
+}
+
+/* Hero Section */
+.gratitud-hero {
+  position: relative;
+  min-height: 52vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding-block: var(--space-20);
+  background: var(--color-secondary);
+  color: #FFFFFF;
+  text-align: center;
+}
+
+.gratitud-hero__bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 30%, rgba(197, 155, 39, 0.16) 0%, rgba(11, 27, 51, 0.95) 75%);
+  pointer-events: none;
+}
+
+.gratitud-hero__glow {
+  position: absolute;
+  top: -40%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(197, 155, 39, 0.22) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.gratitud-hero__content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 820px;
+  margin-inline: auto;
+  padding-top: var(--navbar-h);
+  padding-inline: var(--space-4);
+}
+
+.gratitud-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: rgba(197, 155, 39, 0.15);
+  border: 1px solid rgba(197, 155, 39, 0.45);
+  border-radius: var(--radius-full);
+  color: #F6D884;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-4);
+}
+
+.gratitud-hero__title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #FFFFFF;
+  margin-bottom: var(--space-4);
+}
+
+.gratitud-hero__title span {
+  color: var(--color-primary);
+}
+
+.gratitud-hero__subtitle {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: var(--space-6);
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.gratitud-hero__verse {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--text-sm);
+  color: #F6D884;
+  border-left: 2px solid var(--color-primary);
+  border-right: 2px solid var(--color-primary);
+  display: inline-block;
+  padding: var(--space-2) var(--space-6);
+  margin-bottom: var(--space-8);
+  background: rgba(11, 27, 51, 0.5);
+  border-radius: var(--radius-sm);
+}
+
+.gratitud-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+/* Barra y Tarjeta de Progreso */
+.gratitud-progress-wrapper {
+  margin-top: calc(-1 * var(--space-8));
+  position: relative;
+  z-index: 5;
+  margin-bottom: var(--space-10);
+}
+
+.gratitud-progress-card {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6) var(--space-8);
+  box-shadow: 0 16px 32px -6px rgba(11, 27, 51, 0.08), 0 4px 12px -2px rgba(11, 27, 51, 0.04);
+  max-width: 820px;
+  margin-inline: auto;
+  position: relative;
+}
+
+.gratitud-progress-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 2rem;
+  right: 2rem;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+}
+
+.gratitud-progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-3);
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.gratitud-progress-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.gratitud-progress-badge {
+  background: #FEF3C7;
+  color: #78350F;
+  border: 1px solid rgba(197, 155, 39, 0.35);
+  border-radius: var(--radius-full);
+  padding: 0.15rem 0.65rem;
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.gratitud-progress-badge.badge--complete {
+  background: #D1FAE5;
+  color: #065F46;
+  border-color: #10B981;
+}
+
+.gratitud-progress-track {
+  width: 100%;
+  height: 12px;
+  background: #E2E8F0;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  position: relative;
+}
+
+.gratitud-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--color-primary), #E0B238);
+  border-radius: var(--radius-full);
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gratitud-progress-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.btn-reset-progress {
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+
+.btn-reset-progress:hover {
+  color: var(--color-error, #DC2626);
+}
+
+/* Controles de Filtro */
+.gratitud-controls {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-8);
+  flex-wrap: wrap;
+}
+
+.gratitud-filter-btn {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.gratitud-filter-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-secondary);
+}
+
+.gratitud-filter-btn.active {
+  background: var(--color-secondary);
+  color: #FFFFFF;
+  border-color: var(--color-secondary);
+  box-shadow: 0 4px 12px rgba(11, 27, 51, 0.15);
+}
+
+/* Grilla de Ventanas */
+.gratitud-grid-container {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: 0 var(--space-4) var(--space-16);
+}
+
+.gratitud-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: var(--space-6);
+}
+
+@media (min-width: 1024px) {
+  .gratitud-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Tarjeta de Ventana */
+.gratitud-card {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 220px;
+  position: relative;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(11, 27, 51, 0.04);
+}
+
+.gratitud-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: rgba(197, 155, 39, 0.4);
+  transition: background 0.25s ease, width 0.25s ease;
+}
+
+.gratitud-card:hover,
+.gratitud-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--color-primary);
+  box-shadow: 0 14px 28px -4px rgba(197, 155, 39, 0.18), 0 6px 12px -2px rgba(11, 27, 51, 0.06);
+  outline: none;
+}
+
+.gratitud-card:hover::before,
+.gratitud-card:focus-visible::before {
+  background: var(--color-primary);
+  width: 6px;
+}
+
+.gratitud-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-3);
+}
+
+.gratitud-card__number {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-primary);
+}
+
+.gratitud-card__badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+}
+
+.gratitud-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-full);
+}
+
+.gratitud-badge--open {
+  background: #F1F5F9;
+  color: #475569;
+}
+
+.gratitud-badge--done {
+  background: #D1FAE5;
+  color: #065F46;
+  border: 1px solid #10B981;
+}
+
+.gratitud-badge--hoy {
+  background: var(--color-secondary);
+  color: #F6D884;
+  border: 1px solid var(--color-primary);
+  animation: pulseHoy 2s infinite ease-in-out;
+}
+
+@keyframes pulseHoy {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(197, 155, 39, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(197, 155, 39, 0.15);
+  }
+}
+
+.gratitud-card__body {
+  flex-grow: 1;
+  margin-bottom: var(--space-4);
+}
+
+.gratitud-card__cat {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94A3B8;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.gratitud-card__title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+  line-height: 1.35;
+  margin-bottom: 0.35rem;
+}
+
+.gratitud-card__cita {
+  font-size: var(--text-xs);
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+.gratitud-card__footer {
+  border-top: 1px solid #F1F5F9;
+  padding-top: var(--space-3);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.gratitud-card__action {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-primary-dark, #9C7A1D);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.gratitud-card:hover .gratitud-card__action {
+  color: var(--color-secondary);
+  transform: translateX(3px);
+}
+
+/* Estado: Completada */
+.gratitud-card--completada {
+  background: #FAF8F2;
+  border-color: rgba(197, 155, 39, 0.3);
+}
+
+.gratitud-card--completada .gratitud-card__number {
+  color: #9C7A1D;
+  opacity: 0.85;
+}
+
+/* Estado: Hoy */
+.gratitud-card--hoy {
+  border: 2px solid var(--color-primary);
+  box-shadow: 0 8px 24px rgba(197, 155, 39, 0.18);
+}
+
+/* Modal Devocional de Gratitud */
+.gratitud-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 27, 51, 0.82);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.gratitud-modal-backdrop.modal--open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.gratitud-modal-box {
+  background: #FFFFFF;
+  border-radius: var(--radius-xl);
+  max-width: 680px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(20px);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(197, 155, 39, 0.3);
+}
+
+.gratitud-modal-backdrop.modal--open .gratitud-modal-box {
+  transform: translateY(0);
+}
+
+.gratitud-modal-header {
+  padding: var(--space-6) var(--space-8);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: sticky;
+  top: 0;
+  background: #FFFFFF;
+  z-index: 10;
+}
+
+.gratitud-modal-header-info {
+  padding-right: var(--space-4);
+}
+
+.gratitud-modal-badge {
+  display: inline-block;
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--color-primary-dark, #9C7A1D);
+  margin-bottom: 0.25rem;
+}
+
+.gratitud-modal-title {
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+  line-height: 1.25;
+}
+
+.gratitud-modal-close {
+  background: #F1F5F9;
+  border: none;
+  font-size: 1.4rem;
+  line-height: 1;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.gratitud-modal-close:hover {
+  background: #E2E8F0;
+  color: var(--color-secondary);
+}
+
+.gratitud-modal-body {
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* Caja de Versículo */
+.gratitud-verse-box {
+  background: #FCFAF5;
+  border: 1px solid rgba(197, 155, 39, 0.35);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  padding: var(--space-5) var(--space-6);
+  position: relative;
+}
+
+.gratitud-verse-text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.65;
+  color: var(--color-secondary);
+  margin-bottom: var(--space-3);
+}
+
+.gratitud-verse-cita {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-primary-dark, #9C7A1D);
+  text-align: right;
+  margin: 0;
+}
+
+/* Secciones de Reflexión, Oración y Reto */
+.gratitud-section-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.gratitud-section-title {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.gratitud-section-text {
+  font-size: var(--text-sm);
+  line-height: 1.75;
+  color: #334155;
+  margin: 0;
+}
+
+.gratitud-prayer-box {
+  background: rgba(11, 27, 51, 0.03);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+  border: 1px dashed rgba(11, 27, 51, 0.15);
+}
+
+.gratitud-prayer-box .gratitud-section-text {
+  font-style: italic;
+  color: #1E293B;
+}
+
+.gratitud-challenge-box {
+  background: #FEF3C7;
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid #FCD34D;
+}
+
+.gratitud-challenge-box .gratitud-section-title {
+  color: #78350F;
+}
+
+.gratitud-challenge-box .gratitud-section-text {
+  color: #92400E;
+  font-weight: 500;
+}
+
+/* Acciones del Modal */
+.gratitud-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
+.btn-toggle-completar {
+  flex-grow: 1;
+  background: var(--color-primary);
+  color: #FFFFFF;
+  border: none;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.btn-toggle-completar:hover {
+  background: var(--color-primary-dark, #9C7A1D);
+}
+
+.btn-toggle-completar.btn-toggle--done {
+  background: #059669;
+}
+
+.btn-toggle-completar.btn-toggle--done:hover {
+  background: #047857;
+}
+
+.btn-share-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: #25D366;
+  color: #FFFFFF;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.btn-share-wa:hover {
+  background: #1EBE5D;
+  color: #FFFFFF;
+}
+
+.btn-copy-devo {
+  background: #F1F5F9;
+  border: 1px solid var(--color-border);
+  color: var(--color-secondary);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-copy-devo:hover {
+  background: #E2E8F0;
+}
+
+.btn-copy-devo.btn--copied {
+  background: #D1FAE5;
+  color: #065F46;
+  border-color: #10B981;
+}
+
+/* Footer del Modal (Navegación Día Anterior / Siguiente) */
+.gratitud-modal-footer {
+  padding: var(--space-4) var(--space-8);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #FAF8F5;
+  border-bottom-left-radius: var(--radius-xl);
+  border-bottom-right-radius: var(--radius-xl);
+}
+
+.btn-nav-dia {
+  background: none;
+  border: 1px solid var(--color-border);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-nav-dia:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  background: #FFFFFF;
+  color: var(--color-primary-dark);
+}
+
+.btn-nav-dia:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.gratitud-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: var(--space-12);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 640px) {
+  .gratitud-modal-header {
+    padding: var(--space-4) var(--space-5);
+  }
+  .gratitud-modal-body {
+    padding: var(--space-5);
+  }
+  .gratitud-modal-footer {
+    padding: var(--space-4) var(--space-5);
+  }
+  .gratitud-progress-card {
+    padding: var(--space-5) var(--space-5);
+  }
+}

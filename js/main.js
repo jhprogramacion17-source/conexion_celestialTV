@@ -137,4 +137,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     const { initProgramsView } = await import('./controllers/programsView.controller.js');
     initProgramsView();
   }
+
+  // Página de 31 Ventanas de Gratitud
+  if (path.includes('gratitud')) {
+    const { initGratitudeView } = await import('./controllers/gratitudeView.controller.js');
+    initGratitudeView();
+  }
 });

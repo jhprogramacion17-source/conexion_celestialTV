@@ -91,6 +91,7 @@
   /* Layout */
   --container-max: 1200px;
   --navbar-h:      72px;
+  --navbar-height: var(--navbar-h);
   --section-py:    var(--space-20);
 }
 

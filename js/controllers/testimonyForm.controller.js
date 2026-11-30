@@ -273,6 +273,14 @@ function initSubmitHandler(form) {
     showFieldError(textareaTestimonio, vTestimonio.message);
     if (!vTestimonio.valid) isValid = false;
 
+    // Validar autorización de datos y términos
+    const aceptoEl = form.querySelector('#testimony-acepto');
+    if (aceptoEl) {
+      const accepted = aceptoEl.checked;
+      showFieldError(aceptoEl, accepted ? '' : 'Debes aceptar la Política de Tratamiento de Datos y los Términos y Condiciones.');
+      if (!accepted) isValid = false;
+    }
+
     if (!isValid) return;
 
     sendTestimony({

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
+
+  <!-- Content Security Policy -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://googleads.g.doubleclick.net https://www.youtube.com https://s.ytimg.com;
+    style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+    font-src 'self' https://fonts.gstatic.com;
+    img-src 'self' data: https:;
+    frame-src https://www.youtube.com https://www.googletagmanager.com;
+    connect-src 'self' https:;
+  " />
+  <meta name="Referrer-Policy" content="strict-origin-when-cross-origin" />
+  <meta name="Permissions-Policy" content="geolocation=(), microphone=(), camera=()" />
+
+  <!-- Google Consent Mode V2 -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+
+    // Recuperar la decisión guardada antes de cargar GTM.
+    try {
+      const cookie = document.cookie.split('; ')
+        .find(row => row.startsWith('cc_cookie='));
+      if (cookie) {
+        const saved = JSON.parse(decodeURIComponent(cookie.slice('cc_cookie='.length)));
+        if (Array.isArray(saved.categories)) {
+          const analytics = saved.categories.includes('analytics');
+          const marketing = saved.categories.includes('marketing');
+          gtag('consent', 'update', {
+            analytics_storage: analytics ? 'granted' : 'denied',
+            ad_storage: marketing ? 'granted' : 'denied',
+            ad_user_data: marketing ? 'granted' : 'denied',
+            ad_personalization: marketing ? 'granted' : 'denied'
+          });
+        }
+      }
+    } catch (error) {
+      console.warn('No se pudo recuperar el consentimiento', error);
+    }
+  </script>
+
+  <!-- Google Tag Manager -->
+  <script>
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-5CS4RTJN');
+  </script>
+
+  <link rel="preload" href="/assets/index.css" as="style" onload="this.rel='stylesheet'">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <title>Motores para Garajes y Automatismos | Servi Garajes</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="canonical" href="https://www.servigarajes.com" />
+  <meta name="theme-color" content="#E63946" />
+  <meta name="description" content="Instalación y mantenimiento de motores para garajes y automatismos en Colombia. Seguridad, calidad y servicio profesional en Barranquilla y todo el país." />
+  <meta name="keywords" content="motores para garajes, puertas automáticas, talanqueras, automatismos, ServiGarajes, Barranquilla, portones eléctricos, control de acceso" />
+  <meta name="author" content="Servi Garajes S.A.S" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Servi Garajes | Motores para Garajes y Automatismos" />
+  <meta property="og:description" content="Instalación y mantenimiento de motores para garajes en Colombia. Seguridad y calidad." />
+  <meta property="og:url" content="https://www.servigarajes.com" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/og-image.jpg" />
+  <meta property="og:locale" content="es_CO" />
+  <meta property="og:site_name" content="Servi Garajes" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Servi Garajes | Motores para Garajes" />
+  <meta name="twitter:image" content="/og-image.jpg" />
+</head>
+<body>
+  <!-- Sin iframe noscript: evita activar GTM sin el control JS de consentimiento. -->
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

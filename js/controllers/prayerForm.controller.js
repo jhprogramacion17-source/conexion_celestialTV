@@ -75,6 +75,13 @@ export function initPrayerForm() {
       if (!vTel.valid) isValid = false;
     }
 
+    const aceptoEl = form.querySelector('#prayer-acepto');
+    if (aceptoEl) {
+      const accepted = aceptoEl.checked;
+      showFieldError(aceptoEl, accepted ? '' : 'Debes aceptar la Política de Tratamiento de Datos y los Términos y Condiciones.');
+      if (!accepted) isValid = false;
+    }
+
     if (!isValid) return;
 
     // Sanitizar y enviar

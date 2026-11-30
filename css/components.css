@@ -860,11 +860,31 @@ select.form-control {
   color: #94A3B8;
 }
 
-.footer__verse {
-  font-family: var(--font-serif);
-  font-style: italic;
+.footer__legal {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
   font-size: var(--text-xs);
+}
+
+.footer__legal-link {
+  color: #CBD5E1;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.footer__legal-link:hover,
+.footer__legal-link:focus-visible {
   color: var(--color-primary-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer__legal-sep {
+  color: rgba(255, 255, 255, 0.3);
+  user-select: none;
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -919,6 +939,19 @@ select.form-control {
 /* ═══════════════════════════════════════════════════════════════
    RESPONSIVE — NAVBAR & FOOTER
 ═══════════════════════════════════════════════════════════════ */
+@media (max-width: 1080px) and (min-width: 769px) {
+  .navbar__inner {
+    gap: var(--space-4);
+  }
+  .nav-menu {
+    gap: var(--space-4);
+  }
+  .nav-link {
+    font-size: var(--text-xs);
+    letter-spacing: 0.05em;
+  }
+}
+
 @media (max-width: 900px) {
   .footer__grid {
     grid-template-columns: 1fr 1fr;

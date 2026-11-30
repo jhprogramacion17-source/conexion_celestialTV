@@ -76,6 +76,7 @@
           <li><a href="./testimonios.html" class="nav-link" id="nav-testimonios">Testimonios</a></li>
           <li><a href="./esperanza.html" class="nav-link" id="nav-esperanza">Esperanza</a></li>
           <li><a href="./programas.html" class="nav-link" id="nav-programas">Programas</a></li>
+          <li><a href="./gratitud.html" class="nav-link" id="nav-gratitud">31 Ventanas</a></li>
           <li><a href="./donaciones.html" class="nav-link" id="nav-donaciones">Donaciones</a></li>
         </ul>
 
@@ -243,7 +244,8 @@
                     </svg>
                   </button>
                   <input type="number" id="testimony-edad" name="edad" class="form-control stepper-input"
-                    placeholder="28" min="1" max="120" required aria-required="true" inputmode="numeric" />
+                    placeholder="28" min="1" max="120" required aria-required="true" inputmode="numeric"
+                    aria-describedby="testimony-edad-note" />
                   <button type="button" class="stepper-btn" id="testimony-edad-inc" aria-label="Aumentar edad"
                     tabindex="-1">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -252,6 +254,7 @@
                     </svg>
                   </button>
                 </div>
+                <p class="form-helper-note" id="testimony-edad-note">Si eres menor de 18 años, necesitas autorización de tu padre, madre o representante legal.</p>
               </div>
             </div>
 
@@ -289,11 +292,13 @@
               </label>
               <textarea id="testimony-texto" name="testimonio" class="form-control"
                 placeholder="Cuéntanos qué hizo Dios en tu vida. ¿Cómo te transformó, sanó, libró o renovó? Comparte con libertad, tu historia puede cambiar la vida de alguien más..."
-                required aria-required="true" rows="8" maxlength="1500" aria-describedby="char-counter-desc"></textarea>
+                required aria-required="true" rows="8" maxlength="1500"
+                aria-describedby="char-counter-desc testimony-texto-note"></textarea>
               <div class="char-counter" aria-live="polite" aria-atomic="true">
                 <span id="char-counter" aria-label="Caracteres usados">0</span>/1500
                 <span id="char-counter-desc" class="visually-hidden">caracteres escritos de 1500 permitidos</span>
               </div>
+              <p class="form-helper-note" id="testimony-texto-note">No estás obligado a compartir datos sensibles (salud, familia, etc.). Comparte solo lo que desees.</p>
             </div>
 
             <!-- Aviso de privacidad -->
@@ -312,6 +317,19 @@
                   privada a nuestro equipo por WhatsApp. Solo se compartirá públicamente con tu consentimiento expreso.
                   Nunca compartiremos tu información personal.</span>
               </p>
+            </div>
+
+            <!-- Autorización de tratamiento de datos y términos -->
+            <div class="form-group form-group--checkbox">
+              <div class="checkbox-option">
+                <input type="checkbox" id="testimony-acepto" name="aceptoTerminos" class="form-checkbox" required
+                  aria-required="true" />
+                <label for="testimony-acepto" class="checkbox-label">
+                  He leído y acepto la <a href="./privacidad.html" target="_blank" rel="noopener">Política de
+                    Tratamiento de Datos Personales</a> y los <a href="./terminos.html" target="_blank"
+                    rel="noopener">Términos y Condiciones</a> <span class="required" aria-hidden="true">*</span>
+                </label>
+              </div>
             </div>
 
             <button type="submit" class="btn btn-primary btn-lg btn-testimony-submit" id="testimony-submit"
@@ -422,6 +440,7 @@
             <li><a href="./testimonios.html" class="footer__link">Testimonios</a></li>
             <li><a href="./esperanza.html" class="footer__link">Esperanza</a></li>
             <li><a href="./programas.html" class="footer__link">Programas</a></li>
+            <li><a href="./gratitud.html" class="footer__link">31 Ventanas</a></li>
             <li><a href="./donaciones.html" class="footer__link">Donaciones</a></li>
           </ul>
         </nav>
@@ -463,7 +482,11 @@
         <p class="footer__copy">
           &copy; 2024 Conexión Celestial TV · Todos los derechos reservados.
         </p>
-        <p class="footer__verse">"Mas el que persevere hasta el fin, éste será salvo." — Mateo 24:13</p>
+        <nav class="footer__legal" aria-label="Información legal">
+          <a href="./privacidad.html" class="footer__legal-link">Política de Privacidad</a>
+          <span class="footer__legal-sep" aria-hidden="true">·</span>
+          <a href="./terminos.html" class="footer__legal-link">Términos y Condiciones</a>
+        </nav>
       </div>
     </div>
   </footer>
