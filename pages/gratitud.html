@@ -93,7 +93,7 @@
       <div class="gratitud-hero__glow"></div>
 
       <div class="container gratitud-hero__content" data-animate>
-        <span class="gratitud-hero__badge">Devocional de 31 Días</span>
+        <span class="gratitud-hero__badge">Devocional de Diciembre · 31 Días</span>
         <h1 class="gratitud-hero__title">
           31 Ventanas de <span>Gratitud</span>
         </h1>
@@ -112,7 +112,7 @@
               <circle cx="12" cy="12" r="10"></circle>
               <polyline points="12 6 12 12 16 14"></polyline>
             </svg>
-            Abrir Ventana de Hoy
+            <span id="btn-ventana-hoy-text">Abrir Ventana de Hoy</span>
           </button>
           <a href="#cuadricula-gratitud" class="btn btn--secondary" style="border-color:rgba(255,255,255,0.3);color:#FFFFFF;">
             Explorar las 31 Ventanas
@@ -149,6 +149,12 @@
 
     <!-- ═══ CUADRÍCULA DE VENTANAS ══════════════════════════════ -->
     <section class="gratitud-grid-container" id="cuadricula-gratitud" aria-label="Cuadrícula interactiva de 31 ventanas de gratitud">
+
+      <!-- Banner de Estado de Campaña / Cuenta Regresiva -->
+      <div class="gratitud-campaign-banner" id="gratitud-campaign-banner" aria-live="polite"></div>
+
+      <!-- Aviso al intentar abrir una ventana futura -->
+      <div class="gratitud-notice" id="gratitud-notice" role="status" aria-live="polite" hidden></div>
 
       <!-- Filtros de Estado -->
       <nav class="gratitud-controls" aria-label="Filtrar ventanas de gratitud">

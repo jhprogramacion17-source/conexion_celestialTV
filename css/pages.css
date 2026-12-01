@@ -1986,6 +1986,136 @@
   color: var(--color-error, #DC2626);
 }
 
+/* Banner de Campaña / Cuenta Regresiva */
+.gratitud-campaign-banner {
+  max-width: 820px;
+  margin: 0 auto var(--space-8);
+  background: #FFFFFF;
+  border: 1px solid rgba(197, 155, 39, 0.35);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6) var(--space-8);
+  box-shadow: 0 10px 24px -6px rgba(11, 27, 51, 0.07);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.gratitud-campaign-banner--pre {
+  background: linear-gradient(135deg, #0B1B33 0%, #132C52 100%);
+  color: #FFFFFF;
+  border-color: rgba(197, 155, 39, 0.55);
+}
+
+.gratitud-campaign-banner--active {
+  background: #FCFAF5;
+  border-left: 4px solid var(--color-primary);
+}
+
+.gratitud-campaign-banner--post {
+  background: #F0FDF4;
+  border: 1px solid #86EFAC;
+  border-left: 4px solid #16A34A;
+}
+
+.gratitud-campaign-banner__copy {
+  flex: 1 1 320px;
+}
+
+.gratitud-campaign-banner__eyebrow {
+  display: inline-block;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary-dark, #9C7A1D);
+  margin-bottom: 0.35rem;
+}
+
+.gratitud-campaign-banner--pre .gratitud-campaign-banner__eyebrow {
+  color: #F6D884;
+}
+
+.gratitud-campaign-banner--post .gratitud-campaign-banner__eyebrow {
+  color: #15803D;
+}
+
+.gratitud-campaign-banner__title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+  margin-bottom: 0.35rem;
+}
+
+.gratitud-campaign-banner--pre .gratitud-campaign-banner__title {
+  color: #FFFFFF;
+}
+
+.gratitud-campaign-banner__desc {
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.gratitud-campaign-banner--pre .gratitud-campaign-banner__desc {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.gratitud-countdown {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.gratitud-countdown__item {
+  min-width: 60px;
+  padding: var(--space-3) var(--space-2);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(197, 155, 39, 0.45);
+  text-align: center;
+}
+
+.gratitud-countdown__num {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #F6D884;
+}
+
+.gratitud-countdown__label {
+  display: block;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 0.2rem;
+}
+
+/* Aviso inline para ventanas futuras */
+.gratitud-notice {
+  max-width: 680px;
+  margin: 0 auto var(--space-6);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-md);
+  background: #FEF3C7;
+  border: 1px solid #F59E0B;
+  color: #78350F;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: center;
+}
+
+.gratitud-notice[hidden] {
+  display: none;
+}
+
 /* Controles de Filtro */
 .gratitud-controls {
   display: flex;
@@ -2204,6 +2334,45 @@
   box-shadow: 0 8px 24px rgba(197, 155, 39, 0.18);
 }
 
+/* Estado: Bloqueada (próximos días de diciembre) */
+.gratitud-card--bloqueada {
+  background: #F8FAFC;
+  border-color: #E2E8F0;
+  opacity: 0.84;
+  cursor: not-allowed;
+}
+
+.gratitud-card--bloqueada::before {
+  background: #CBD5E1;
+}
+
+.gratitud-card--bloqueada:hover,
+.gratitud-card--bloqueada:focus-visible {
+  transform: none;
+  border-color: #CBD5E1;
+  box-shadow: 0 4px 12px rgba(11, 27, 51, 0.04);
+}
+
+.gratitud-card--bloqueada:hover::before,
+.gratitud-card--bloqueada:focus-visible::before {
+  background: #94A3B8;
+  width: 4px;
+}
+
+.gratitud-card--bloqueada .gratitud-card__number {
+  color: #64748B;
+}
+
+.gratitud-card--bloqueada:hover .gratitud-card__action {
+  color: #64748B;
+  transform: none;
+}
+
+.gratitud-badge--locked {
+  background: #E2E8F0;
+  color: #475569;
+}
+
 /* Modal Devocional de Gratitud */
 .gratitud-modal-backdrop {
   position: fixed;
@@ -2221,6 +2390,10 @@
   transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 
+.gratitud-modal-backdrop[hidden] {
+  display: none;
+}
+
 .gratitud-modal-backdrop.modal--open {
   opacity: 1;
   visibility: visible;
@@ -2232,7 +2405,8 @@
   max-width: 680px;
   width: 100%;
   max-height: 90vh;
-  overflow-y: auto;
+  max-height: calc(100dvh - 2rem);
+  overflow: hidden;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
   position: relative;
   display: flex;
@@ -2247,13 +2421,12 @@
 }
 
 .gratitud-modal-header {
-  padding: var(--space-6) var(--space-8);
+  padding: var(--space-5) var(--space-8);
   border-bottom: 1px solid var(--color-border);
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  position: sticky;
-  top: 0;
+  flex-shrink: 0;
   background: #FFFFFF;
   z-index: 10;
 }
@@ -2303,10 +2476,18 @@
 }
 
 .gratitud-modal-body {
-  padding: var(--space-8);
+  padding: var(--space-6) var(--space-8) var(--space-8);
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-5);
+  overflow-y: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+
+.gratitud-modal-body > * {
+  flex-shrink: 0;
 }
 
 /* Caja de Versículo */
@@ -2472,6 +2653,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-shrink: 0;
   background: #FAF8F5;
   border-bottom-left-radius: var(--radius-xl);
   border-bottom-right-radius: var(--radius-xl);
@@ -2509,11 +2691,22 @@
 }
 
 @media (max-width: 640px) {
+  .gratitud-campaign-banner {
+    padding: var(--space-5);
+  }
+  .gratitud-countdown {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .gratitud-countdown__item {
+    flex: 1;
+    min-width: 0;
+  }
   .gratitud-modal-header {
     padding: var(--space-4) var(--space-5);
   }
   .gratitud-modal-body {
-    padding: var(--space-5);
+    padding: var(--space-5) var(--space-5) var(--space-6);
   }
   .gratitud-modal-footer {
     padding: var(--space-4) var(--space-5);
