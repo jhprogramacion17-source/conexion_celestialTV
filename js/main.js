@@ -70,40 +70,6 @@ function initScrollAnimations() {
   elements.forEach((el) => observer.observe(el));
 }
 
-// ─── Modal de Oración ─────────────────────────────────────────────────────────
-function initPrayerModal() {
-  const modal = document.getElementById('prayer-modal');
-  const closeBtn = document.getElementById('modal-close');
-  if (!modal) return;
-
-  function openModal() {
-    modal.removeAttribute('hidden');
-    modal.classList.add('modal--open');
-    document.body.style.overflow = 'hidden';
-    modal.querySelector('input, select, textarea')?.focus();
-  }
-
-  function closeModal() {
-    modal.setAttribute('hidden', '');
-    modal.classList.remove('modal--open');
-    document.body.style.overflow = '';
-  }
-
-  const openTriggers = document.querySelectorAll(
-    '#btn-oracion, #service-oracion, #footer-oracion-link, [aria-controls="prayer-modal"]'
-  );
-  openTriggers.forEach((trigger) => {
-    trigger.addEventListener('click', (e) => {
-      e.preventDefault();
-      openModal();
-    });
-  });
-
-  if (closeBtn) closeBtn.addEventListener('click', closeModal);
-  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
-}
-
 // ─── Inicialización por página ────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', async () => {
   initNavbar();
@@ -113,9 +79,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // Página principal (index.html)
   if (!path.includes('/pages/')) {
-    initPrayerModal();
-    const { initPrayerForm } = await import('./controllers/prayerForm.controller.js');
-    initPrayerForm();
     const { initSchedule } = await import('./schedule.js');
     initSchedule();
   }

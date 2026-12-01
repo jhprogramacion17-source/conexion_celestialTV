@@ -281,6 +281,45 @@
           </p>
         </section>
 
+        <!-- Mi Diario de Gratitud -->
+        <section id="mi-diario" class="diario-gratitud" aria-label="Mi diario de gratitud">
+          <div class="diario-gratitud__header">
+            <h3 class="diario-gratitud__title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+              </svg>
+              Mi Diario de Gratitud
+              <span class="diario-gratitud__day-tag" id="diario-dia-tag">Día 1</span>
+            </h3>
+            <p class="diario-gratitud__subtitle">Un espacio para escribir lo que Dios está haciendo en tu vida.</p>
+          </div>
+
+          <div class="diario-gratitud__field">
+            <label for="agradezco" class="diario-gratitud__label">Hoy quiero agradecer a Dios por...</label>
+            <textarea id="agradezco" class="diario-gratitud__textarea" rows="3"
+              placeholder="Escribe aquí tu motivo de gratitud..."></textarea>
+          </div>
+
+          <div class="diario-gratitud__field">
+            <label for="aprendi" class="diario-gratitud__label">¿Qué aprendí hoy de Dios?</label>
+            <textarea id="aprendi" class="diario-gratitud__textarea" rows="3"
+              placeholder="Escribe tu reflexión personal..."></textarea>
+          </div>
+
+          <div class="diario-gratitud__buttons">
+            <button type="button" id="guardarDiario" class="diario-gratitud__btn diario-gratitud__btn--primary">
+              GUARDAR EN MI DIARIO
+            </button>
+            <button type="button" id="descargarDiario" class="diario-gratitud__btn diario-gratitud__btn--secondary">
+              DESCARGAR MI DIARIO
+            </button>
+          </div>
+
+          <p id="estadoDiario" class="diario-gratitud__status" aria-live="polite"></p>
+        </section>
+
         <!-- Botones de Acción -->
         <div class="gratitud-modal-actions">
           <button type="button" class="btn-toggle-completar" id="modal-gratitud-toggle-btn">
@@ -383,7 +422,8 @@
         <nav aria-label="Servicios">
           <h3 class="footer__col-title">Servicios</h3>
           <ul class="footer__links">
-            <li><a href="../index.html" class="footer__link">Petición de Oración</a></li>
+            <li><a href="https://forms.gle/bTCX7LP8m4bzvfbu5" target="_blank" rel="noopener noreferrer"
+                class="footer__link">Petición de Oración</a></li>
             <li><a href="https://open.spotify.com/playlist/5WqrbxedKYAr5PvnlwdMNz?si=9a3cba42d051494d" target="_blank"
                 rel="noopener noreferrer" class="footer__link">Playlist Alabanzas</a></li>
             <li><a href="https://www.youtube.com/@conexioncelestialtvoficial" target="_blank" rel="noopener noreferrer"

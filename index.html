@@ -138,8 +138,8 @@
 
         <!-- Fallback estándar -->
         <img src="./assets/img/fondos/hero_portada-fallback.jpg"
-          alt="Cruz en la montaña al amanecer — símbolo de fe y esperanza"
-          class="hero__img" width="1448" height="1086" fetchpriority="high" decoding="async" />
+          alt="Cruz en la montaña al amanecer — símbolo de fe y esperanza" class="hero__img" width="1448" height="1086"
+          fetchpriority="high" decoding="async" />
       </picture>
       <div class="hero__overlay"></div>
 
@@ -181,8 +181,9 @@
         <div class="services__grid">
 
           <!-- Oración -->
-          <button class="service-card" id="service-oracion" aria-haspopup="dialog" aria-controls="prayer-modal"
-            data-animate data-delay="100">
+          <a href="https://forms.gle/bTCX7LP8m4bzvfbu5" target="_blank" rel="noopener noreferrer" class="service-card"
+            id="service-oracion" data-animate data-delay="100"
+            aria-label="Enviar petición de oración en formulario externo">
             <div class="service-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"
                 stroke-linejoin="round" aria-hidden="true">
@@ -199,7 +200,7 @@
                 <path d="M5 12h14" />
                 <path d="m12 5 7 7-7 7" />
               </svg></span>
-          </button>
+          </a>
 
           <!-- Spotify -->
           <a href="https://open.spotify.com/playlist/5WqrbxedKYAr5PvnlwdMNz?si=9a3cba42d051494d" target="_blank"
@@ -440,8 +441,8 @@
                 srcset="./assets/img/programa_oracion-480.webp 480w, ./assets/img/programa_oracion-768.webp 768w, ./assets/img/programa_oracion-1200.webp 1200w"
                 sizes="(max-width: 900px) 100vw, 588px" />
               <img src="./assets/img/programa_oracion-fallback.jpg"
-                alt="Persona en oración con manos juntas en actitud de súplica"
-                class="program-card__img" width="588" height="330" loading="lazy" decoding="async" />
+                alt="Persona en oración con manos juntas en actitud de súplica" class="program-card__img" width="588"
+                height="330" loading="lazy" decoding="async" />
             </picture>
             <div class="program-card__overlay">
               <span class="program-card__icon" aria-hidden="true">
@@ -550,7 +551,8 @@
         <nav aria-label="Servicios">
           <h3 class="footer__col-title">Servicios</h3>
           <ul class="footer__links">
-            <li><a href="#" class="footer__link" id="footer-oracion-link">Petición de Oración</a></li>
+            <li><a href="https://forms.gle/bTCX7LP8m4bzvfbu5" target="_blank" rel="noopener noreferrer"
+                class="footer__link" id="footer-oracion-link">Petición de Oración</a></li>
             <li><a href="https://open.spotify.com/playlist/5WqrbxedKYAr5PvnlwdMNz?si=9a3cba42d051494d" target="_blank"
                 rel="noopener noreferrer" class="footer__link">
                 Playlist Alabanzas
@@ -599,145 +601,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- ═══ MODAL — PETICIÓN DE ORACIÓN ══════════════════════════ -->
-  <div class="modal" id="prayer-modal" role="dialog" aria-labelledby="modal-title" aria-describedby="modal-subtitle"
-    hidden>
-    <div class="modal__content">
-      <div class="modal__header">
-        <div>
-          <div class="modal__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
-              stroke-linejoin="round" class="ui-icon">
-              <path
-                d="M12 3c-.5 1.5-1.5 3-2.5 5.5-1 2.5-1.5 5.5-.5 7.5l3 4 3-4c1-2 .5-5-.5-7.5C13.5 6 12.5 4.5 12 3z" />
-              <path d="M9.5 8.5C8 10.5 7 13 8 16l4 4" />
-              <path d="M14.5 8.5C16 10.5 17 13 16 16l-4 4" />
-            </svg>
-          </div>
-          <h2 class="modal__title" id="modal-title">Petición de Oración</h2>
-          <p class="modal__subtitle" id="modal-subtitle">
-            Comparte tu necesidad con nosotros. Todos los campos marcados con <span aria-hidden="true"
-              style="color:var(--color-error)">*</span> son obligatorios.
-          </p>
-        </div>
-        <button class="modal__close" id="modal-close" aria-label="Cerrar modal">&times;</button>
-      </div>
-
-      <form id="prayer-form" novalidate aria-label="Formulario de petición de oración">
-
-        <div class="form-row">
-          <div class="form-group">
-            <label class="form-label" for="prayer-nombre">
-              Nombre <span class="required" aria-hidden="true">*</span>
-            </label>
-            <input type="text" id="prayer-nombre" name="nombre" class="form-control" placeholder="Tu nombre" required
-              autocomplete="given-name" aria-required="true" aria-describedby="prayer-nombre-error" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="prayer-apellido">
-              Apellido <span class="required" aria-hidden="true">*</span>
-            </label>
-            <input type="text" id="prayer-apellido" name="apellido" class="form-control" placeholder="Tu apellido"
-              required autocomplete="family-name" aria-required="true" />
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label class="form-label" for="prayer-edad">
-              Edad <span class="required" aria-hidden="true">*</span>
-            </label>
-            <input type="number" id="prayer-edad" name="edad" class="form-control" placeholder="Ej: 35" min="1"
-              max="120" required aria-required="true" aria-describedby="prayer-edad-note" />
-            <p class="form-helper-note" id="prayer-edad-note">Si eres menor de 18 años, necesitas autorización de tu padre, madre o representante legal.</p>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="prayer-estado-civil">
-              Estado Civil <span class="required" aria-hidden="true">*</span>
-            </label>
-            <select id="prayer-estado-civil" name="estadoCivil" class="form-control" required aria-required="true">
-              <option value="">Selecciona...</option>
-              <option value="Soltero/a">Soltero/a</option>
-              <option value="Casado/a">Casado/a</option>
-              <option value="Divorciado/a">Divorciado/a</option>
-              <option value="Viudo/a">Viudo/a</option>
-              <option value="Unión libre">Unión libre</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="prayer-ciudad">
-            Ciudad <span class="required" aria-hidden="true">*</span>
-          </label>
-          <input type="text" id="prayer-ciudad" name="ciudad" class="form-control" placeholder="Tu ciudad" required
-            autocomplete="address-level2" aria-required="true" />
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="prayer-peticion">
-            Petición de Oración <span class="required" aria-hidden="true">*</span>
-          </label>
-          <textarea id="prayer-peticion" name="peticion" class="form-control"
-            placeholder="Cuéntanos por qué necesitas oración. Recuerda que este mensaje es confidencial y será tratado con amor y respeto..."
-            required aria-required="true" rows="5" aria-describedby="prayer-peticion-note"></textarea>
-          <p class="form-helper-note" id="prayer-peticion-note">No estás obligado a compartir datos sensibles (salud, familia, etc.). Comparte solo lo que desees.</p>
-        </div>
-
-        <!-- Acompañamiento -->
-        <div class="form-group">
-          <p class="form-label" id="acompanamiento-label">
-            ¿Deseas acompañamiento en línea? <span class="required" aria-hidden="true">*</span>
-          </p>
-          <div class="radio-group" role="radiogroup" aria-labelledby="acompanamiento-label">
-            <label class="radio-option">
-              <input type="radio" name="acompanamiento" value="si" id="acomp-si" aria-required="true" />
-              <span class="radio-box" aria-hidden="true"></span>
-              <span>Sí, deseo acompañamiento</span>
-            </label>
-            <label class="radio-option">
-              <input type="radio" name="acompanamiento" value="no" id="acomp-no" aria-required="true" />
-              <span class="radio-box" aria-hidden="true"></span>
-              <span>Solo dejar mi petición</span>
-            </label>
-          </div>
-        </div>
-
-        <!-- Teléfono (condicional) -->
-        <div class="form-group" id="phone-group" aria-live="polite">
-          <label class="form-label" for="prayer-telefono">
-            Número de WhatsApp <span class="required" aria-hidden="true">*</span>
-          </label>
-          <input type="tel" id="prayer-telefono" name="telefono" class="form-control" placeholder="+57 300 000 0000"
-            autocomplete="tel" aria-required="true" />
-        </div>
-
-        <!-- Autorización de tratamiento de datos y términos -->
-        <div class="form-group form-group--checkbox">
-          <div class="checkbox-option">
-            <input type="checkbox" id="prayer-acepto" name="aceptoTerminos" class="form-checkbox" required
-              aria-required="true" />
-            <label for="prayer-acepto" class="checkbox-label">
-              He leído y acepto la <a href="./pages/privacidad.html" target="_blank" rel="noopener">Política de
-                Tratamiento de Datos Personales</a> y los <a href="./pages/terminos.html" target="_blank"
-                rel="noopener">Términos y Condiciones</a> <span class="required" aria-hidden="true">*</span>
-            </label>
-          </div>
-        </div>
-
-        <button type="submit" class="btn btn-primary btn-lg" id="prayer-submit"
-          style="width:100%;margin-top:var(--space-2)">
-          <svg class="ui-icon btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path
-              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
-          </svg>
-          Enviar por WhatsApp
-        </button>
-
-      </form>
-    </div>
-  </div>
 
   <!-- JS Module -->
   <script type="module" src="./js/main.js"></script>

@@ -3,7 +3,15 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { GRATITUD_DAYS } from '../js/data/gratitud.data.js';
-import { getCampaignState, GratitudeController, CAMPAIGN_SHARE_DATA, getWhatsAppCampaignUrl } from '../js/controllers/gratitudeView.controller.js';
+import {
+  getCampaignState,
+  GratitudeController,
+  CAMPAIGN_SHARE_DATA,
+  getWhatsAppCampaignUrl,
+  DIARY_STORAGE_KEY,
+  buildDiaryExportText,
+  ENABLE_DATE_LOCK
+} from '../js/controllers/gratitudeView.controller.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -45,9 +53,9 @@ assert.ok(pagesCss.includes('.gratitud-card--bloqueada'), 'CSS incluye tarjetas 
 assert.ok(pagesCss.includes('overflow-y: auto') && pagesCss.includes('flex-shrink: 0'), 'CSS asegura scroll completo del modal sin comprimir el reto');
 console.log('✓ css/pages.css verificado.');
 
-// 3. Pruebas unitarias de lógica de fechas (local time)
+// 3. Pruebas unitarias de lógica de fechas (local time) con bloqueo activado
 const nov30 = new Date(2026, 10, 30, 20, 17, 58, 0);
-const stateNov30 = getCampaignState(nov30);
+const stateNov30 = getCampaignState(nov30, { enableDateLock: true });
 assert.equal(stateNov30.phase, 'pre');
 assert.equal(stateNov30.todayDay, null);
 assert.equal(stateNov30.maxUnlockedDay, 0);
@@ -55,28 +63,36 @@ assert.deepEqual(
   { days: stateNov30.countdown.days, hours: stateNov30.countdown.hours, minutes: stateNov30.countdown.minutes, seconds: stateNov30.countdown.seconds },
   { days: 0, hours: 3, minutes: 42, seconds: 2 }
 );
-console.log('✓ 30 nov 2026: phase=pre, todayDay=null, maxUnlockedDay=0, cuenta regresiva exacta.');
+console.log('✓ 30 nov 2026 (bloqueo activo): phase=pre, todayDay=null, maxUnlockedDay=0, cuenta regresiva exacta.');
 
 const dec1 = new Date(2026, 11, 1, 0, 0, 0, 0);
-const stateDec1 = getCampaignState(dec1);
+const stateDec1 = getCampaignState(dec1, { enableDateLock: true });
 assert.equal(stateDec1.phase, 'active');
 assert.equal(stateDec1.todayDay, 1);
 assert.equal(stateDec1.maxUnlockedDay, 1);
-console.log('✓ 1 dic 2026: phase=active, todayDay=1, maxUnlockedDay=1.');
+console.log('✓ 1 dic 2026 (bloqueo activo): phase=active, todayDay=1, maxUnlockedDay=1.');
 
 const dec30 = new Date(2026, 11, 30, 14, 0, 0, 0);
-const stateDec30 = getCampaignState(dec30);
+const stateDec30 = getCampaignState(dec30, { enableDateLock: true });
 assert.equal(stateDec30.phase, 'active');
 assert.equal(stateDec30.todayDay, 30);
 assert.equal(stateDec30.maxUnlockedDay, 30);
-console.log('✓ 30 dic 2026: phase=active, todayDay=30, maxUnlockedDay=30.');
+console.log('✓ 30 dic 2026 (bloqueo activo): phase=active, todayDay=30, maxUnlockedDay=30.');
 
 const jan1 = new Date(2027, 0, 1, 0, 0, 0, 0);
-const stateJan1 = getCampaignState(jan1);
+const stateJan1 = getCampaignState(jan1, { enableDateLock: true });
 assert.equal(stateJan1.phase, 'post');
 assert.equal(stateJan1.todayDay, null);
 assert.equal(stateJan1.maxUnlockedDay, 31);
-console.log('✓ 1 ene 2027: phase=post, todayDay=null, maxUnlockedDay=31 (consulta libre).');
+console.log('✓ 1 ene 2027 (bloqueo activo): phase=post, todayDay=null, maxUnlockedDay=31 (consulta libre).');
+
+// Confirmar que la bandera de producción está activa (ENABLE_DATE_LOCK === true)
+assert.equal(ENABLE_DATE_LOCK, true, 'El bloqueo por fechas de diciembre debe estar activo');
+const stateNov30Default = getCampaignState(nov30);
+assert.equal(stateNov30Default.phase, 'pre');
+assert.equal(stateNov30Default.todayDay, null, 'No marca día 30 como HOY antes de diciembre');
+assert.equal(stateNov30Default.maxUnlockedDay, 0, 'Ninguna ventana desbloqueada antes del 1 de diciembre');
+console.log('✓ Configuración por defecto (ENABLE_DATE_LOCK=true) verificada.');
 
 // 4. Simulación ligera de DOM para verificar comportamiento interactivo del controlador
 function createMockElement(id = '') {
@@ -143,17 +159,29 @@ const elements = {
   'modal-gratitud-share-wa': createMockElement('modal-gratitud-share-wa'),
   'modal-gratitud-copy-btn': createMockElement('modal-gratitud-copy-btn'),
   'modal-gratitud-prev': createMockElement('modal-gratitud-prev'),
-  'modal-gratitud-next': createMockElement('modal-gratitud-next')
+  'modal-gratitud-next': createMockElement('modal-gratitud-next'),
+  'diario-dia-tag': createMockElement('diario-dia-tag'),
+  'agradezco': { ...createMockElement('agradezco'), value: '' },
+  'aprendi': { ...createMockElement('aprendi'), value: '' },
+  'estadoDiario': createMockElement('estadoDiario'),
+  'guardarDiario': createMockElement('guardarDiario'),
+  'descargarDiario': createMockElement('descargarDiario')
 };
 elements['gratitud-modal'].setAttribute('hidden', '');
 elements['gratitud-notice'].setAttribute('hidden', '');
 const modalBodyMock = createMockElement('modal-body');
 elements['gratitud-modal'].querySelector = (sel) => sel === '.gratitud-modal-body' ? modalBodyMock : null;
 
+let clickedDownloadLink = null;
 globalThis.document = {
   getElementById: (id) => elements[id] || null,
   querySelectorAll: () => [],
   addEventListener: () => { },
+  createElement: () => ({
+    href: '',
+    download: '',
+    click() { clickedDownloadLink = { href: this.href, download: this.download }; }
+  }),
   body: { style: {} }
 };
 globalThis.localStorage = {
@@ -163,9 +191,9 @@ globalThis.localStorage = {
 };
 globalThis.window = { confirm: () => true };
 
-// Simular 30 de noviembre
+// Simular 30 de noviembre con bloqueo activado
 let simulatedNow = new Date(2026, 10, 30, 20, 17, 58, 0);
-const ctrl = new GratitudeController({ nowProvider: () => simulatedNow });
+const ctrl = new GratitudeController({ nowProvider: () => simulatedNow, enableDateLock: true });
 ctrl.init();
 
 assert.ok(!elements['gratitud-grid'].innerHTML.includes('gratitud-card--hoy'), 'El 30 de nov NO debe marcar ningún día como HOY');
@@ -226,5 +254,78 @@ assert.ok(gratitudHtml.includes(`href="${expectedWaUrl}"`), 'El botón #shareGra
 assert.equal(elements['shareGratitude'].href, expectedWaUrl, 'El controlador mantiene sincronizado el href de WhatsApp');
 assert.ok(gratitudHtml.includes('class="btn btn-primary" id="btn-ventana-hoy"'), 'Botón del hero usa clase oficial btn-primary');
 console.log('✓ Enlace WhatsApp de #shareGratitude verificado en HTML y controlador.');
+
+// 6. Verificar Mi Diario de Gratitud dentro del modal
+const posChallenge = gratitudHtml.indexOf('class="gratitud-section-block gratitud-challenge-box"');
+const posDiary = gratitudHtml.indexOf('id="mi-diario"');
+const posActions = gratitudHtml.indexOf('class="gratitud-modal-actions"');
+assert.ok(posChallenge !== -1 && posDiary > posChallenge && posActions > posDiary, 'Mi Diario se ubica después del reto práctico y antes de las acciones del modal');
+assert.ok(gratitudHtml.includes('id="guardarDiario"') && gratitudHtml.includes('GUARDAR EN MI DIARIO'), 'Botón guardar diario presente');
+assert.ok(gratitudHtml.includes('id="descargarDiario"') && gratitudHtml.includes('DESCARGAR MI DIARIO'), 'Botón descargar diario presente');
+
+// Simular 15 de diciembre y probar guardar/cargar/descargar en el diario
+simulatedNow = new Date(2026, 11, 15, 10, 0, 0, 0);
+ctrl.refreshState();
+ctrl.openModal(5);
+assert.equal(elements['diario-dia-tag'].textContent, 'Día 5');
+assert.equal(elements['estadoDiario'].textContent, 'Todavía no has escrito en este día.');
+
+// Intentar guardar vacío
+elements['agradezco'].value = '   ';
+elements['aprendi'].value = '';
+ctrl.saveDiaryForActiveDay();
+assert.equal(elements['estadoDiario'].textContent, 'Escribe tu motivo de gratitud o lo que aprendiste antes de guardar.');
+
+// Guardar reflexión del día 5
+elements['agradezco'].value = 'Por la salud de mi familia';
+elements['aprendi'].value = 'Que Dios siempre provee a tiempo';
+ctrl.saveDiaryForActiveDay();
+assert.equal(elements['estadoDiario'].textContent, '¡Tu reflexión quedó guardada en este dispositivo!');
+
+const savedDiary = JSON.parse(globalThis.localStorage.getItem(DIARY_STORAGE_KEY));
+assert.equal(savedDiary['5'].agradezco, 'Por la salud de mi familia');
+assert.equal(savedDiary['5'].aprendi, 'Que Dios siempre provee a tiempo');
+assert.ok(elements['gratitud-grid'].innerHTML.includes('✎ Diario'), 'El calendario muestra el badge ✎ Diario al guardar');
+
+// Cambiar al día 6 y volver al día 5
+ctrl.openModal(6);
+assert.equal(elements['diario-dia-tag'].textContent, 'Día 6');
+assert.equal(elements['agradezco'].value, '');
+ctrl.openModal(5);
+assert.equal(elements['agradezco'].value, 'Por la salud de mi familia');
+assert.ok(elements['estadoDiario'].textContent.startsWith('Registro guardado el '));
+
+// Probar exportación y descarga del diario
+const exportTxt = buildDiaryExportText(GRATITUD_DAYS, savedDiary);
+assert.ok(exportTxt.includes('MI DIARIO DE GRATITUD'));
+assert.ok(exportTxt.includes('DÍA 5 — Provisión Segura en Todo Tiempo'));
+assert.ok(exportTxt.includes('Por la salud de mi familia'));
+assert.ok(exportTxt.includes('DÍA 1 — El Don de la Vida\nAgradezco a Dios por: Sin registro'));
+
+const origCreateObjectURL = URL.createObjectURL;
+const origRevokeObjectURL = URL.revokeObjectURL;
+let revokedUrl = null;
+URL.createObjectURL = () => 'blob:mock-diary';
+URL.revokeObjectURL = (u) => { revokedUrl = u; };
+ctrl.downloadDiary();
+assert.deepEqual(clickedDownloadLink, { href: 'blob:mock-diary', download: 'Mi_Diario_de_Gratitud.txt' });
+assert.equal(revokedUrl, 'blob:mock-diary');
+URL.createObjectURL = origCreateObjectURL;
+URL.revokeObjectURL = origRevokeObjectURL;
+ctrl.destroy();
+console.log('✓ Mi Diario de Gratitud (UI, localStorage, cambio de día, badge y descarga TXT) verificado.');
+
+// 7. Verificar modo por defecto (ENABLE_DATE_LOCK = true) el 30 de noviembre
+const prodCtrl = new GratitudeController({ nowProvider: () => new Date(2026, 10, 30, 21, 54, 0, 0) });
+prodCtrl.init();
+assert.ok(!elements['gratitud-grid'].innerHTML.includes('gratitud-card--hoy'), 'No marca día 30 como HOY antes de diciembre');
+assert.ok(elements['gratitud-grid'].innerHTML.includes('gratitud-card--bloqueada'), 'Las tarjetas futuras están bloqueadas por defecto');
+elements['gratitud-modal'].setAttribute('hidden', '');
+prodCtrl.openModal(1);
+assert.ok(elements['gratitud-modal'].hasAttribute('hidden'), 'Día 1 permanece bloqueado el 30 de noviembre');
+prodCtrl.openModal(30);
+assert.ok(elements['gratitud-modal'].hasAttribute('hidden'), 'Día 30 permanece bloqueado el 30 de noviembre');
+prodCtrl.destroy();
+console.log('✓ Simulación DOM por defecto (restricciones activas) verificada.');
 
 console.log('--- TODOS LOS TESTS PASARON CON ÉXITO ---');

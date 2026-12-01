@@ -8,9 +8,26 @@
 import { GRATITUD_DAYS } from '../data/gratitud.data.js';
 
 const STORAGE_KEY = 'cc_gratitud_completados';
+export const DIARY_STORAGE_KEY = 'conexionCelestialDiarioGratitud';
+
+export function buildDiaryExportText(days, diary = {}) {
+  let content = 'MI DIARIO DE GRATITUD\nCONEXIÓN CELESTIAL TV\n\n';
+  for (const item of days) {
+    const entry = diary[item.dia];
+    content += `DÍA ${item.dia} — ${item.titulo}\n`;
+    content += `Agradezco a Dios por: ${entry?.agradezco || 'Sin registro'}\n`;
+    content += `¿Qué aprendí de Dios?: ${entry?.aprendi || 'Sin registro'}\n`;
+    if (entry?.fecha) {
+      content += `Guardado el: ${entry.fecha}\n`;
+    }
+    content += '\n';
+  }
+  return content;
+}
 
 export const CAMPAIGN_START = new Date(2026, 11, 1, 0, 0, 0, 0); // 1 de diciembre de 2026 (hora local)
 export const CAMPAIGN_END = new Date(2027, 0, 1, 0, 0, 0, 0);   // 1 de enero de 2027 (hora local)
+export const ENABLE_DATE_LOCK = true; // Bloqueo por fechas de campaña de diciembre activo
 
 export const CAMPAIGN_SHARE_DATA = {
   title: '31 Ventanas de Gratitud',
@@ -26,9 +43,10 @@ export function getWhatsAppCampaignUrl() {
 /**
  * Calcula el estado actual de la campaña según la fecha proporcionada.
  * @param {Date} [now]
+ * @param {{ enableDateLock?: boolean }} [options]
  * @returns {{ phase: 'pre' | 'active' | 'post', todayDay: number | null, maxUnlockedDay: number, countdown: { days: number, hours: number, minutes: number, seconds: number, totalMs: number } | null }}
  */
-export function getCampaignState(now = new Date()) {
+export function getCampaignState(now = new Date(), { enableDateLock = ENABLE_DATE_LOCK } = {}) {
   const timestamp = now.getTime();
   const startMs = CAMPAIGN_START.getTime();
   const endMs = CAMPAIGN_END.getTime();
@@ -43,7 +61,7 @@ export function getCampaignState(now = new Date()) {
     return {
       phase: 'pre',
       todayDay: null,
-      maxUnlockedDay: 0,
+      maxUnlockedDay: enableDateLock ? 0 : GRATITUD_DAYS.length,
       countdown: { days, hours, minutes, seconds, totalMs: diffMs }
     };
   }
@@ -53,7 +71,7 @@ export function getCampaignState(now = new Date()) {
     return {
       phase: 'active',
       todayDay: dayOfMonth,
-      maxUnlockedDay: dayOfMonth,
+      maxUnlockedDay: enableDateLock ? dayOfMonth : GRATITUD_DAYS.length,
       countdown: null
     };
   }
@@ -71,9 +89,10 @@ function pad2(value) {
 }
 
 export class GratitudeController {
-  constructor({ nowProvider = () => new Date() } = {}) {
+  constructor({ nowProvider = () => new Date(), enableDateLock = ENABLE_DATE_LOCK } = {}) {
     this.days = GRATITUD_DAYS;
     this.nowProvider = nowProvider;
+    this.enableDateLock = enableDateLock;
     this.completedDays = this.loadCompletedDays();
     this.currentFilter = 'todas';
     this.activeDay = null;
@@ -111,6 +130,14 @@ export class GratitudeController {
     this.modalCopyBtn = document.getElementById('modal-gratitud-copy-btn');
     this.modalPrev = document.getElementById('modal-gratitud-prev');
     this.modalNext = document.getElementById('modal-gratitud-next');
+
+    // Mi Diario de Gratitud
+    this.diaryDayTag = document.getElementById('diario-dia-tag');
+    this.diaryThanks = document.getElementById('agradezco');
+    this.diaryLearned = document.getElementById('aprendi');
+    this.diaryStatus = document.getElementById('estadoDiario');
+    this.diarySaveBtn = document.getElementById('guardarDiario');
+    this.diaryDownloadBtn = document.getElementById('descargarDiario');
   }
 
   init() {
@@ -134,7 +161,7 @@ export class GratitudeController {
   }
 
   getState() {
-    return getCampaignState(this.nowProvider());
+    return getCampaignState(this.nowProvider(), { enableDateLock: this.enableDateLock });
   }
 
   isDayUnlocked(diaNumber, state = this.getState()) {
@@ -220,12 +247,13 @@ export class GratitudeController {
   updateCampaignUI(state = this.getState()) {
     if (this.btnToday) {
       if (state.phase === 'pre') {
+        const label = this.enableDateLock ? 'Comienza el 1 de diciembre' : 'Probar desde el Día 1';
         if (this.btnTodayText) {
-          this.btnTodayText.textContent = 'Comienza el 1 de diciembre';
+          this.btnTodayText.textContent = label;
         } else {
-          this.btnToday.textContent = 'Comienza el 1 de diciembre';
+          this.btnToday.textContent = label;
         }
-        this.btnToday.setAttribute('aria-label', 'La campaña comienza el 1 de diciembre');
+        this.btnToday.setAttribute('aria-label', label);
       } else if (state.phase === 'active') {
         const label = `Abrir Ventana de Hoy (Día ${state.todayDay})`;
         if (this.btnTodayText) {
@@ -249,14 +277,19 @@ export class GratitudeController {
 
     if (state.phase === 'pre' && state.countdown) {
       const { days, hours, minutes, seconds } = state.countdown;
+      const eyebrow = this.enableDateLock
+        ? 'Cuenta Regresiva · Inicio 1 de Diciembre'
+        : 'Modo Pruebas Activo · 31 Ventanas Desbloqueadas';
+      const desc = this.enableDateLock
+        ? 'Nuestra campaña comienza este <strong>1 de diciembre de 2026</strong>. Cada día se abrirá una nueva ventana con su versículo, reflexión, oración y reto práctico.'
+        : 'El bloqueo por fecha está desactivado temporalmente para pruebas. Ya puedes abrir, probar el diario y revisar cualquiera de las 31 ventanas antes del <strong>1 de diciembre</strong>.';
+
       this.campaignBanner.className = 'gratitud-campaign-banner gratitud-campaign-banner--pre';
       this.campaignBanner.innerHTML = `
         <div class="gratitud-campaign-banner__copy">
-          <span class="gratitud-campaign-banner__eyebrow">Cuenta Regresiva · Inicio 1 de Diciembre</span>
+          <span class="gratitud-campaign-banner__eyebrow">${eyebrow}</span>
           <h3 class="gratitud-campaign-banner__title">¡Bienvenidos a las 31 Ventanas de Gratitud!</h3>
-          <p class="gratitud-campaign-banner__desc">
-            Nuestra campaña comienza este <strong>1 de diciembre de 2026</strong>. Cada día se abrirá una nueva ventana con su versículo, reflexión, oración y reto práctico.
-          </p>
+          <p class="gratitud-campaign-banner__desc">${desc}</p>
         </div>
         <div class="gratitud-countdown" role="timer" aria-label="Tiempo restante para el 1 de diciembre">
           <div class="gratitud-countdown__item">
@@ -340,7 +373,7 @@ export class GratitudeController {
       this.progressBar.setAttribute('aria-valuenow', String(percent));
     }
     if (this.progressText) {
-      this.progressText.textContent = state.phase === 'pre'
+      this.progressText.textContent = (state.phase === 'pre' && this.enableDateLock)
         ? `0 de ${total} ventanas abiertas (inicia el 1 de diciembre)`
         : `${completed} de ${total} ventanas abiertas (${percent}%)`;
     }
@@ -379,10 +412,13 @@ export class GratitudeController {
       return;
     }
 
+    const diary = this.loadDiary();
+
     this.grid.innerHTML = filtered.map((item) => {
       const isUnlocked = this.isDayUnlocked(item.dia, state);
       const isToday = state.phase === 'active' && item.dia === state.todayDay;
       const isCompleted = isUnlocked && this.completedDays.has(item.dia);
+      const hasNote = isUnlocked && this.hasDiaryEntry(item.dia, diary);
 
       let cardClasses = 'gratitud-card';
       if (isCompleted) cardClasses += ' gratitud-card--completada';
@@ -399,6 +435,9 @@ export class GratitudeController {
         statusBadges += '<span class="gratitud-badge gratitud-badge--done" title="Completada" aria-label="Completada">✓ Abierta</span>';
       } else {
         statusBadges += '<span class="gratitud-badge gratitud-badge--open">Abrir</span>';
+      }
+      if (hasNote) {
+        statusBadges += '<span class="gratitud-badge gratitud-badge--diary" title="Tienes notas guardadas en tu diario" aria-label="Con nota en el diario">✎ Diario</span>';
       }
 
       const actionLabel = isUnlocked
@@ -476,6 +515,7 @@ export class GratitudeController {
     if (this.modalReto) this.modalReto.textContent = data.reto;
 
     this.updateModalState();
+    this.loadDiaryForDay(diaNumber);
 
     // Configurar enlace de compartir en WhatsApp
     if (this.modalShareWa) {
@@ -550,6 +590,98 @@ export class GratitudeController {
     });
   }
 
+  // ─── Mi Diario de Gratitud ───────────────────────────────────────────────
+  loadDiary() {
+    try {
+      const raw = localStorage.getItem(DIARY_STORAGE_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+    } catch {
+      return {};
+    }
+  }
+
+  hasDiaryEntry(diaNumber, diary = this.loadDiary()) {
+    const entry = diary[diaNumber];
+    if (!entry) return false;
+    return Boolean(entry.agradezco?.trim() || entry.aprendi?.trim());
+  }
+
+  loadDiaryForDay(diaNumber) {
+    const diary = this.loadDiary();
+    const registro = diary[diaNumber] || {};
+
+    if (this.diaryDayTag) {
+      this.diaryDayTag.textContent = `Día ${diaNumber}`;
+    }
+    if (this.diaryThanks) {
+      this.diaryThanks.value = registro.agradezco || '';
+    }
+    if (this.diaryLearned) {
+      this.diaryLearned.value = registro.aprendi || '';
+    }
+    if (this.diaryStatus) {
+      this.diaryStatus.textContent = registro.fecha
+        ? `Registro guardado el ${registro.fecha}`
+        : 'Todavía no has escrito en este día.';
+    }
+  }
+
+  saveDiaryForActiveDay() {
+    if (!this.activeDay) return;
+
+    const agradezco = this.diaryThanks?.value || '';
+    const aprendi = this.diaryLearned?.value || '';
+    const hasContent = Boolean(agradezco.trim() || aprendi.trim());
+
+    try {
+      const diary = this.loadDiary();
+      const hadPrevious = this.hasDiaryEntry(this.activeDay, diary);
+
+      if (!hasContent) {
+        if (hadPrevious) {
+          delete diary[this.activeDay];
+          localStorage.setItem(DIARY_STORAGE_KEY, JSON.stringify(diary));
+          if (this.diaryStatus) {
+            this.diaryStatus.textContent = 'Registro del día eliminado.';
+          }
+          this.renderGrid();
+        } else if (this.diaryStatus) {
+          this.diaryStatus.textContent = 'Escribe tu motivo de gratitud o lo que aprendiste antes de guardar.';
+        }
+        return;
+      }
+
+      diary[this.activeDay] = {
+        agradezco,
+        aprendi,
+        fecha: new Date().toLocaleString('es-CO')
+      };
+
+      localStorage.setItem(DIARY_STORAGE_KEY, JSON.stringify(diary));
+      if (this.diaryStatus) {
+        this.diaryStatus.textContent = '¡Tu reflexión quedó guardada en este dispositivo!';
+      }
+      this.renderGrid();
+    } catch {
+      if (this.diaryStatus) {
+        this.diaryStatus.textContent = 'No se pudo guardar. Revisa el espacio disponible del navegador.';
+      }
+    }
+  }
+
+  downloadDiary() {
+    const content = buildDiaryExportText(this.days, this.loadDiary());
+    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'Mi_Diario_de_Gratitud.txt';
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
   // ─── Listeners de Eventos ────────────────────────────────────────────────
   bindEvents() {
     // Botón principal según fase de la campaña
@@ -559,6 +691,10 @@ export class GratitudeController {
         const state = this.getState();
 
         if (state.phase === 'pre') {
+          if (!this.enableDateLock) {
+            this.openModal(1, this.btnToday);
+            return;
+          }
           this.showLockedNotice(1);
           if (this.campaignBanner && typeof this.campaignBanner.scrollIntoView === 'function') {
             this.campaignBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -625,6 +761,14 @@ export class GratitudeController {
     // Copiar devocional
     if (this.modalCopyBtn) {
       this.modalCopyBtn.addEventListener('click', () => this.copyDevotional());
+    }
+
+    // Mi Diario de Gratitud: guardar y descargar
+    if (this.diarySaveBtn) {
+      this.diarySaveBtn.addEventListener('click', () => this.saveDiaryForActiveDay());
+    }
+    if (this.diaryDownloadBtn) {
+      this.diaryDownloadBtn.addEventListener('click', () => this.downloadDiary());
     }
 
     // Anterior / Siguiente en modal

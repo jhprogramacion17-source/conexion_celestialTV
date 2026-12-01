@@ -2688,6 +2688,137 @@
   border-color: #10B981;
 }
 
+/* Badge indicador de nota en el diario */
+.gratitud-badge--diary {
+  background: rgba(11, 27, 51, 0.08);
+  color: var(--color-secondary);
+  border: 1px solid rgba(11, 27, 51, 0.16);
+}
+
+/* Mi Diario de Gratitud dentro del modal */
+.diario-gratitud {
+  padding: var(--space-5) var(--space-6);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(145deg, #0B1B33 0%, #10284b 100%);
+  border: 1px solid rgba(214, 180, 92, 0.45);
+  color: #FFFFFF;
+}
+
+.diario-gratitud__header {
+  margin-bottom: var(--space-4);
+}
+
+.diario-gratitud__title {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #E2BD63;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: 0.25rem;
+}
+
+.diario-gratitud__day-tag {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.12rem 0.55rem;
+  border-radius: var(--radius-full);
+  background: rgba(226, 189, 99, 0.18);
+  color: #F6D884;
+  border: 1px solid rgba(226, 189, 99, 0.4);
+}
+
+.diario-gratitud__subtitle {
+  font-size: var(--text-xs);
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0;
+}
+
+.diario-gratitud__field {
+  margin-top: var(--space-3);
+}
+
+.diario-gratitud__label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: #F4D98C;
+}
+
+.diario-gratitud__textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid #D6B45C;
+  background: #FFFFFF;
+  color: var(--color-secondary);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  resize: vertical;
+  min-height: 76px;
+}
+
+.diario-gratitud__textarea:focus {
+  outline: 2px solid #F6D884;
+  outline-offset: 2px;
+}
+
+.diario-gratitud__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.diario-gratitud__btn {
+  flex: 1 1 190px;
+  padding: 0.8rem var(--space-4);
+  border: 0;
+  border-radius: var(--radius-md);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+  text-align: center;
+}
+
+.diario-gratitud__btn--primary {
+  background: #C49B3C;
+  color: #FFFFFF;
+}
+
+.diario-gratitud__btn--primary:hover {
+  background: #D4AC4C;
+  transform: translateY(-1px);
+}
+
+.diario-gratitud__btn--secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: #F6D884;
+  border: 1px solid rgba(214, 180, 92, 0.45);
+}
+
+.diario-gratitud__btn--secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.diario-gratitud__status {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: #F4D98C;
+  min-height: 1.2em;
+}
+
 /* Footer del Modal (Navegación Día Anterior / Siguiente) */
 .gratitud-modal-footer {
   padding: var(--space-4) var(--space-8);
