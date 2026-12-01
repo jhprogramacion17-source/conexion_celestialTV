@@ -3,7 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { GRATITUD_DAYS } from '../js/data/gratitud.data.js';
-import { getCampaignState, GratitudeController } from '../js/controllers/gratitudeView.controller.js';
+import { getCampaignState, GratitudeController, CAMPAIGN_SHARE_DATA, getWhatsAppCampaignUrl } from '../js/controllers/gratitudeView.controller.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -95,6 +95,12 @@ function createMockElement(id = '') {
     classList: {
       add: (...c) => c.forEach(x => classes.add(x)),
       remove: (...c) => c.forEach(x => classes.delete(x)),
+      toggle: (c, force) => {
+        if (force === true) classes.add(c);
+        else if (force === false) classes.delete(c);
+        else if (classes.has(c)) classes.delete(c);
+        else classes.add(c);
+      },
       contains: (c) => classes.has(c)
     },
     setAttribute: (k, v) => attrs.set(k, String(v)),
@@ -105,9 +111,9 @@ function createMockElement(id = '') {
       if (!listeners.has(evt)) listeners.set(evt, []);
       listeners.get(evt).push(fn);
     },
-    dispatch: (evt) => (listeners.get(evt) || []).forEach(fn => fn({ preventDefault() {}, target: null })),
-    focus: () => {},
-    scrollIntoView: () => {},
+    dispatch: (evt) => (listeners.get(evt) || []).forEach(fn => fn({ preventDefault() { }, target: null })),
+    focus: () => { },
+    scrollIntoView: () => { },
     querySelector: () => null,
     querySelectorAll: () => []
   };
@@ -123,6 +129,7 @@ const elements = {
   'btn-ventana-hoy': createMockElement('btn-ventana-hoy'),
   'btn-ventana-hoy-text': createMockElement('btn-ventana-hoy-text'),
   'btn-reiniciar-progreso': createMockElement('btn-reiniciar-progreso'),
+  'shareGratitude': createMockElement('shareGratitude'),
   'gratitud-modal': createMockElement('gratitud-modal'),
   'modal-gratitud-close': createMockElement('modal-gratitud-close'),
   'modal-gratitud-dia': createMockElement('modal-gratitud-dia'),
@@ -146,7 +153,7 @@ elements['gratitud-modal'].querySelector = (sel) => sel === '.gratitud-modal-bod
 globalThis.document = {
   getElementById: (id) => elements[id] || null,
   querySelectorAll: () => [],
-  addEventListener: () => {},
+  addEventListener: () => { },
   body: { style: {} }
 };
 globalThis.localStorage = {
@@ -206,5 +213,18 @@ ctrl.openModal(31);
 assert.ok(!elements['gratitud-modal'].hasAttribute('hidden'), 'En post-campaña se puede abrir hasta el día 31');
 ctrl.destroy();
 console.log('✓ Simulación DOM post-campaña (enero 2027) verificada.');
+
+// 5. Verificar HTML y enlace WhatsApp del botón compartir
+const gratitudHtml = fs.readFileSync(path.join(rootDir, 'pages/gratitud.html'), 'utf8');
+const expectedWaUrl = getWhatsAppCampaignUrl();
+assert.ok(expectedWaUrl.startsWith('https://wa.me/?text='), 'URL de WhatsApp válida');
+assert.ok(expectedWaUrl.includes(encodeURIComponent(CAMPAIGN_SHARE_DATA.url)), 'Incluye URL de la campaña');
+assert.ok(expectedWaUrl.includes(encodeURIComponent(CAMPAIGN_SHARE_DATA.text)), 'Incluye texto de invitación');
+assert.ok(gratitudHtml.includes('id="shareGratitude"'), 'pages/gratitud.html incluye #shareGratitude');
+assert.ok(gratitudHtml.includes('COMPARTIR MI CAMINO DE GRATITUD'), 'pages/gratitud.html incluye texto del botón compartir');
+assert.ok(gratitudHtml.includes(`href="${expectedWaUrl}"`), 'El botón #shareGratitude enlaza directamente a WhatsApp con el mensaje prellenado');
+assert.equal(elements['shareGratitude'].href, expectedWaUrl, 'El controlador mantiene sincronizado el href de WhatsApp');
+assert.ok(gratitudHtml.includes('class="btn btn-primary" id="btn-ventana-hoy"'), 'Botón del hero usa clase oficial btn-primary');
+console.log('✓ Enlace WhatsApp de #shareGratitude verificado en HTML y controlador.');
 
 console.log('--- TODOS LOS TESTS PASARON CON ÉXITO ---');

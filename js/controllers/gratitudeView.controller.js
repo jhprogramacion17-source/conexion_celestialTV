@@ -12,6 +12,17 @@ const STORAGE_KEY = 'cc_gratitud_completados';
 export const CAMPAIGN_START = new Date(2026, 11, 1, 0, 0, 0, 0); // 1 de diciembre de 2026 (hora local)
 export const CAMPAIGN_END = new Date(2027, 0, 1, 0, 0, 0, 0);   // 1 de enero de 2027 (hora local)
 
+export const CAMPAIGN_SHARE_DATA = {
+  title: '31 Ventanas de Gratitud',
+  text: 'Te invito a vivir 31 días para recordar, agradecer y confiar en Dios. ¡Abramos juntos cada ventana de gratitud!',
+  url: 'https://conexion-celestialtv.jhprogramacion17.workers.dev/pages/gratitud'
+};
+
+export function getWhatsAppCampaignUrl() {
+  const message = `*${CAMPAIGN_SHARE_DATA.title}*\n\n${CAMPAIGN_SHARE_DATA.text}\n\n${CAMPAIGN_SHARE_DATA.url}`;
+  return `https://wa.me/?text=${encodeURIComponent(message)}`;
+}
+
 /**
  * Calcula el estado actual de la campaña según la fecha proporcionada.
  * @param {Date} [now]
@@ -82,6 +93,7 @@ export class GratitudeController {
     this.btnToday = document.getElementById('btn-ventana-hoy');
     this.btnTodayText = document.getElementById('btn-ventana-hoy-text');
     this.btnReset = document.getElementById('btn-reiniciar-progreso');
+    this.btnShareJourney = document.getElementById('shareGratitude');
 
     // Modal
     this.modal = document.getElementById('gratitud-modal');
@@ -102,6 +114,9 @@ export class GratitudeController {
   }
 
   init() {
+    if (this.btnShareJourney) {
+      this.btnShareJourney.href = getWhatsAppCampaignUrl();
+    }
     this.bindEvents();
     this.refreshState();
     this.startTicker();

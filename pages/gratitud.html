@@ -71,7 +71,8 @@
           <li><a href="./testimonios.html" class="nav-link" id="nav-testimonios">Testimonios</a></li>
           <li><a href="./esperanza.html" class="nav-link" id="nav-esperanza">Esperanza</a></li>
           <li><a href="./programas.html" class="nav-link" id="nav-programas">Programas</a></li>
-          <li><a href="./gratitud.html" class="nav-link nav-link--active" id="nav-gratitud" aria-current="page">31 Ventanas</a></li>
+          <li><a href="./gratitud.html" class="nav-link nav-link--active" id="nav-gratitud" aria-current="page">31
+              Ventanas</a></li>
           <li><a href="./donaciones.html" class="nav-link" id="nav-donaciones">Donaciones</a></li>
         </ul>
 
@@ -98,23 +99,26 @@
           31 Ventanas de <span>Gratitud</span>
         </h1>
         <p class="gratitud-hero__subtitle">
-          Un viaje espiritual de 31 días para cultivar un corazón agradecido, meditar en las promesas de la Palabra de Dios y abrir las ventanas del cielo en tu vida cotidiana.
+          Un viaje espiritual de 31 días para cultivar un corazón agradecido, meditar en las promesas de la Palabra de
+          Dios y abrir las ventanas del cielo en tu vida cotidiana.
         </p>
 
         <div class="gratitud-hero__verse">
           «Dad gracias en todo, porque esta es la voluntad de Dios para con vosotros en Cristo Jesús.»
-          <span style="display:block;font-size:0.85em;margin-top:0.25rem;font-weight:700;">— 1 Tesalonicenses 5:18</span>
+          <span style="display:block;font-size:0.85em;margin-top:0.25rem;font-weight:700;">— 1 Tesalonicenses
+            5:18</span>
         </div>
 
         <div class="gratitud-hero__actions">
-          <button type="button" class="btn btn--primary" id="btn-ventana-hoy" style="display:inline-flex;align-items:center;gap:var(--space-2);">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <button type="button" class="btn btn-primary" id="btn-ventana-hoy">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="10"></circle>
               <polyline points="12 6 12 12 16 14"></polyline>
             </svg>
             <span id="btn-ventana-hoy-text">Abrir Ventana de Hoy</span>
           </button>
-          <a href="#cuadricula-gratitud" class="btn btn--secondary" style="border-color:rgba(255,255,255,0.3);color:#FFFFFF;">
+          <a href="#cuadricula-gratitud" class="btn btn-outline gratitud-hero__secondary-btn">
             Explorar las 31 Ventanas
           </a>
         </div>
@@ -126,15 +130,18 @@
       <div class="gratitud-progress-card">
         <div class="gratitud-progress-header">
           <h2 class="gratitud-progress-title">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z">
+              </path>
             </svg>
             Tu Camino de Gratitud
           </h2>
           <span class="gratitud-progress-badge" id="gratitud-progress-badge">0%</span>
         </div>
 
-        <div class="gratitud-progress-track" role="progressbar" aria-label="Progreso de ventanas de gratitud" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="gratitud-progress-track" role="progressbar" aria-label="Progreso de ventanas de gratitud"
+          aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
           <div class="gratitud-progress-bar" id="gratitud-progress-bar"></div>
         </div>
 
@@ -144,11 +151,27 @@
             Reiniciar progreso del mes
           </button>
         </div>
+
+        <div class="gratitud-share-wrap">
+          <p class="gratitud-share-wrap__text">
+            Invita a tus familiares y amigos a caminar juntos en agradecimiento:
+          </p>
+          <a href="https://wa.me/?text=*31%20Ventanas%20de%20Gratitud*%0A%0ATe%20invito%20a%20vivir%2031%20d%C3%ADas%20para%20recordar%2C%20agradecer%20y%20confiar%20en%20Dios.%20%C2%A1Abramos%20juntos%20cada%20ventana%20de%20gratitud!%0A%0Ahttps%3A%2F%2Fconexion-celestialtv.jhprogramacion17.workers.dev%2Fpages%2Fgratitud"
+            target="_blank" rel="noopener noreferrer" id="shareGratitude" class="btn btn-primary gratitud-share-btn"
+            aria-label="Compartir mi camino de gratitud por WhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+            </svg>
+            <span id="shareGratitudeText">COMPARTIR MI CAMINO DE GRATITUD</span>
+          </a>
+        </div>
       </div>
     </div>
 
     <!-- ═══ CUADRÍCULA DE VENTANAS ══════════════════════════════ -->
-    <section class="gratitud-grid-container" id="cuadricula-gratitud" aria-label="Cuadrícula interactiva de 31 ventanas de gratitud">
+    <section class="gratitud-grid-container" id="cuadricula-gratitud"
+      aria-label="Cuadrícula interactiva de 31 ventanas de gratitud">
 
       <!-- Banner de Estado de Campaña / Cuenta Regresiva -->
       <div class="gratitud-campaign-banner" id="gratitud-campaign-banner" aria-live="polite"></div>
@@ -182,7 +205,8 @@
   </main>
 
   <!-- ═══ MODAL DEVOCIONAL DE VENTANA ═══════════════════════════ -->
-  <div class="gratitud-modal-backdrop" id="gratitud-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-gratitud-dia">
+  <div class="gratitud-modal-backdrop" id="gratitud-modal" hidden role="dialog" aria-modal="true"
+    aria-labelledby="modal-gratitud-dia">
     <div class="gratitud-modal-box">
 
       <!-- Cabecera del Modal -->
@@ -191,7 +215,8 @@
           <span class="gratitud-modal-badge" id="modal-gratitud-categoria">Categoría</span>
           <h2 class="gratitud-modal-title" id="modal-gratitud-dia">Día 1 · Título</h2>
         </div>
-        <button type="button" class="gratitud-modal-close" id="modal-gratitud-close" aria-label="Cerrar ventana devocional">
+        <button type="button" class="gratitud-modal-close" id="modal-gratitud-close"
+          aria-label="Cerrar ventana devocional">
           &times;
         </button>
       </header>
@@ -212,7 +237,8 @@
         <!-- Reflexión Devocional -->
         <section class="gratitud-section-block" aria-label="Reflexión devocional">
           <h3 class="gratitud-section-title">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
               <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
             </svg>
@@ -226,8 +252,11 @@
         <!-- Oración Guiada -->
         <section class="gratitud-section-block gratitud-prayer-box" aria-label="Oración de gratitud">
           <h3 class="gratitud-section-title">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path
+                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z">
+              </path>
             </svg>
             Oración del Día
           </h3>
@@ -239,8 +268,11 @@
         <!-- Reto Práctico Diario -->
         <section class="gratitud-section-block gratitud-challenge-box" aria-label="Reto de gratitud">
           <h3 class="gratitud-section-title">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+              </polygon>
             </svg>
             Reto Práctico del Día
           </h3>
@@ -254,9 +286,13 @@
           <button type="button" class="btn-toggle-completar" id="modal-gratitud-toggle-btn">
             Marcar día como completado
           </button>
-          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-share-wa" id="modal-gratitud-share-wa" title="Compartir en WhatsApp">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-share-wa" id="modal-gratitud-share-wa"
+            title="Compartir en WhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path
+                d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
+              </path>
             </svg>
             Compartir
           </a>

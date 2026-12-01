@@ -1739,6 +1739,7 @@
 }
 
 @media print {
+
   .navbar,
   .skip-link,
   .footer,
@@ -1879,6 +1880,17 @@
   align-items: center;
 }
 
+.gratitud-hero__secondary-btn {
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #FFFFFF;
+}
+
+.gratitud-hero__secondary-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--color-primary-light);
+  color: #FFFFFF;
+}
+
 /* Barra y Tarjeta de Progreso */
 .gratitud-progress-wrapper {
   margin-top: calc(-1 * var(--space-8));
@@ -1984,6 +1996,33 @@
 
 .btn-reset-progress:hover {
   color: var(--color-error, #DC2626);
+}
+
+/* Botón destacado para compartir la campaña */
+.gratitud-share-wrap {
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.gratitud-share-wrap__text {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.gratitud-share-btn {
+  padding: var(--space-3) var(--space-8);
+  font-size: var(--text-sm);
+  letter-spacing: 0.07em;
+  white-space: normal;
+  text-align: center;
+  box-shadow: 0 8px 22px rgba(197, 155, 39, 0.38);
 }
 
 /* Banner de Campaña / Cuenta Regresiva */
@@ -2260,9 +2299,12 @@
 }
 
 @keyframes pulseHoy {
-  0%, 100% {
+
+  0%,
+  100% {
     box-shadow: 0 0 0 0 rgba(197, 155, 39, 0.5);
   }
+
   50% {
     box-shadow: 0 0 0 4px rgba(197, 155, 39, 0.15);
   }
@@ -2486,7 +2528,7 @@
   overscroll-behavior: contain;
 }
 
-.gratitud-modal-body > * {
+.gratitud-modal-body>* {
   flex-shrink: 0;
 }
 
@@ -2694,23 +2736,29 @@
   .gratitud-campaign-banner {
     padding: var(--space-5);
   }
+
   .gratitud-countdown {
     width: 100%;
     justify-content: space-between;
   }
+
   .gratitud-countdown__item {
     flex: 1;
     min-width: 0;
   }
+
   .gratitud-modal-header {
     padding: var(--space-4) var(--space-5);
   }
+
   .gratitud-modal-body {
     padding: var(--space-5) var(--space-5) var(--space-6);
   }
+
   .gratitud-modal-footer {
     padding: var(--space-4) var(--space-5);
   }
+
   .gratitud-progress-card {
     padding: var(--space-5) var(--space-5);
   }
