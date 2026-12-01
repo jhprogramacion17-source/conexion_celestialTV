@@ -32,7 +32,7 @@ export const ENABLE_DATE_LOCK = true; // Bloqueo por fechas de campaña de dicie
 export const CAMPAIGN_SHARE_DATA = {
   title: '31 Ventanas de Gratitud',
   text: 'Te invito a vivir 31 días para recordar, agradecer y confiar en Dios. ¡Abramos juntos cada ventana de gratitud!',
-  url: 'https://conexion-celestialtv.jhprogramacion17.workers.dev/pages/gratitud'
+  url: 'https://conexioncelestialtv.com/gratitud'
 };
 
 export function getWhatsAppCampaignUrl() {

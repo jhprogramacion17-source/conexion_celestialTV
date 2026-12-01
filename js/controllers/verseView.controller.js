@@ -10,11 +10,8 @@ export async function initVerseView() {
   const loading = document.getElementById('verse-loading');
   if (!container) return;
 
-  // Determinar ruta correcta según la página actual
-  const isSubPage = window.location.pathname.includes('/pages/');
-  const jsonPath = isSubPage
-    ? CONFIG.VERSE_JSON_PATH_SUBPAGE
-    : CONFIG.VERSE_JSON_PATH_ROOT;
+  // Ruta absoluta desde raíz para funcionar en Clean URLs (/esperanza) y /pages/esperanza.html
+  const jsonPath = CONFIG.VERSE_JSON_PATH_ROOT;
 
   try {
     const verse = await getActiveVerse(jsonPath);
@@ -27,7 +24,7 @@ export async function initVerseView() {
     }
 
     // Renderizar versículo
-    container.innerHTML = buildVerseHTML(verse, isSubPage);
+    container.innerHTML = buildVerseHTML(verse);
 
     // Animación de entrada
     requestAnimationFrame(() => {
@@ -41,10 +38,10 @@ export async function initVerseView() {
   }
 }
 
-function buildVerseHTML(verse, isSubPage = true) {
+function buildVerseHTML(verse) {
   let imagenUrl = verse.imagenUrl || '';
-  if (imagenUrl && !imagenUrl.startsWith('http') && !imagenUrl.startsWith('../') && isSubPage) {
-    imagenUrl = '../' + imagenUrl;
+  if (imagenUrl && !imagenUrl.startsWith('http') && !imagenUrl.startsWith('/')) {
+    imagenUrl = '/' + imagenUrl.replace(/^(\.\.?\/)+/, '');
   }
 
   return `

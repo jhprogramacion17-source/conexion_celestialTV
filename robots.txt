@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Disallow: /scripts/
+Disallow: /scratch/
+
+Sitemap: https://conexioncelestialtv.com/sitemap.xml

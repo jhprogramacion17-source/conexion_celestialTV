@@ -1,0 +1,128 @@
+# ==============================================================================
+# Conexión Celestial TV — Clean URLs, Seguridad y Caché (Hostinger / LiteSpeed)
+# Dominio de producción: https://conexioncelestialtv.com
+# ==============================================================================
+
+DirectoryIndex index.html
+Options -Indexes -MultiViews
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # --------------------------------------------------------------------------
+  # 0. Bloquear acceso público a archivos/directorios internos de desarrollo
+  # --------------------------------------------------------------------------
+  RewriteRule ^(?:\.git|scripts|scratch|_originales)(?:/|$) - [F,L]
+  RewriteRule ^(?:package(?:-lock)?\.json|ejemplo\ de\ nueva\ pagina\.html)$ - [F,L]
+
+  # --------------------------------------------------------------------------
+  # 1. Forzar HTTPS y dominio canónico sin www (solo en producción)
+  # --------------------------------------------------------------------------
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?conexioncelestialtv\.com$ [NC]
+  RewriteRule ^ https://conexioncelestialtv.com%{REQUEST_URI} [R=301,QSA,L]
+
+  RewriteCond %{HTTP_HOST} ^www\.conexioncelestialtv\.com$ [NC]
+  RewriteRule ^ https://conexioncelestialtv.com%{REQUEST_URI} [R=301,QSA,L]
+
+  # --------------------------------------------------------------------------
+  # 2. Redirecciones permanentes 301 hacia Clean URLs
+  #    Se evalúa %{THE_REQUEST} para evitar bucles tras la reescritura interna.
+  # --------------------------------------------------------------------------
+
+  # 2a. /index.html -> /
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ / [R=301,QSA,L]
+
+  # 2b. Alias histórico /31-ventanas-de-gratitud -> /gratitud
+  RewriteCond %{THE_REQUEST} \s/+(?:pages/)?31-ventanas-de-gratitud(?:\.html)?/?[\s?] [NC]
+  RewriteRule ^(?:pages/)?31-ventanas-de-gratitud(?:\.html)?/?$ /gratitud [R=301,QSA,L]
+
+  # 2c. /pages/<pagina>.html -> /<pagina>
+  RewriteCond %{THE_REQUEST} \s/+pages/([a-z0-9-]+)\.html/?[\s?] [NC]
+  RewriteCond %{DOCUMENT_ROOT}/pages/$1.html -f
+  RewriteRule ^pages/([a-z0-9-]+)\.html/?$ /$1 [R=301,QSA,L]
+
+  # 2d. /pages/<pagina> -> /<pagina>
+  RewriteCond %{THE_REQUEST} \s/+pages/([a-z0-9-]+)/?[\s?] [NC]
+  RewriteCond %{DOCUMENT_ROOT}/pages/$1.html -f
+  RewriteRule ^pages/([a-z0-9-]+)/?$ /$1 [R=301,QSA,L]
+
+  # 2e. /<pagina>.html -> /<pagina>
+  RewriteCond %{THE_REQUEST} \s/+([a-z0-9-]+)\.html[\s?] [NC]
+  RewriteCond %{DOCUMENT_ROOT}/pages/$1.html -f
+  RewriteRule ^([a-z0-9-]+)\.html$ /$1 [R=301,QSA,L]
+
+  # 2f. Quitar barra final en Clean URLs (/esperanza/ -> /esperanza)
+  RewriteCond %{THE_REQUEST} \s/+([a-z0-9-]+)/[\s?] [NC]
+  RewriteCond %{DOCUMENT_ROOT}/pages/$1.html -f
+  RewriteRule ^([a-z0-9-]+)/$ /$1 [R=301,QSA,L]
+
+  # --------------------------------------------------------------------------
+  # 3. Reescritura interna transparente (/ruta -> pages/ruta.html)
+  # --------------------------------------------------------------------------
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{DOCUMENT_ROOT}/pages/$1.html -f
+  RewriteRule ^([a-z0-9-]+)/?$ pages/$1.html [QSA,L]
+</IfModule>
+
+# ==============================================================================
+# Cabeceras de Seguridad
+# ==============================================================================
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+</IfModule>
+
+# ==============================================================================
+# Caché de Navegador y Compresión (Rendimiento)
+# ==============================================================================
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 month"
+
+  # Documentos HTML (actualización inmediata)
+  ExpiresByType text/html "access plus 0 seconds"
+
+  # Datos JSON y manifiesto PWA
+  ExpiresByType application/json "access plus 1 hour"
+  ExpiresByType application/manifest+json "access plus 1 day"
+  ExpiresByType application/xml "access plus 1 hour"
+  ExpiresByType text/xml "access plus 1 hour"
+
+  # CSS y JavaScript
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType text/javascript "access plus 1 month"
+
+  # Imágenes y fuentes
+  ExpiresByType image/avif "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(avif|webp|jpe?g|png|svg|ico|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/manifest+json image/svg+xml application/xml text/xml
+</IfModule>

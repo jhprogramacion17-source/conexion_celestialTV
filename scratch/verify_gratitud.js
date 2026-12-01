@@ -43,9 +43,9 @@ for (const relPath of htmlPages) {
   const fullPath = path.join(rootDir, relPath);
   assert.ok(fs.existsSync(fullPath), `${relPath} existe`);
   const content = fs.readFileSync(fullPath, 'utf8');
-  assert.ok(content.includes('gratitud.html'), `${relPath} enlaza gratitud.html`);
+  assert.ok(content.includes('href="/gratitud"'), `${relPath} enlaza /gratitud`);
 }
-console.log('✓ Todas las páginas HTML incluyen la ruta a gratitud.html.');
+console.log('✓ Todas las páginas HTML incluyen la ruta limpia /gratitud.');
 
 const pagesCss = fs.readFileSync(path.join(rootDir, 'css/pages.css'), 'utf8');
 assert.ok(pagesCss.includes('.gratitud-campaign-banner'), 'CSS incluye banner de campaña');

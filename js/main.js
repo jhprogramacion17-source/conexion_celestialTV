@@ -3,6 +3,17 @@
  * @description Inicializador general. Detecta la ruta activa y carga el módulo correspondiente.
  */
 
+function normalizeRoutePath(pathname) {
+  let clean = (pathname || '/')
+    .split('#')[0]
+    .split('?')[0]
+    .replace(/^\/pages(?=\/)/i, '')
+    .replace(/\/index\.html$/i, '')
+    .replace(/\.html$/i, '')
+    .replace(/\/+$/, '');
+  return clean === '' ? '/' : clean;
+}
+
 // ─── Navbar: scroll effect ───────────────────────────────────────────────────
 function initNavbar() {
   const navbar = document.querySelector('.navbar');
@@ -35,13 +46,13 @@ function initNavbar() {
     });
   }
 
-  // Marcar link activo
-  const currentPath = window.location.pathname;
-  const pageName = currentPath.split('/').pop() || 'index.html';
+  // Marcar link activo (compatible con Clean URLs y rutas tradicionales)
+  const currentRoute = normalizeRoutePath(window.location.pathname);
   document.querySelectorAll('.nav-link').forEach((link) => {
     const href = link.getAttribute('href') || '';
-    const linkPage = href.split('/').pop();
-    if (linkPage === pageName || ((pageName === '' || pageName === 'index.html') && linkPage === 'index.html')) {
+    if (href.startsWith('http') || href.startsWith('#')) return;
+    const linkRoute = normalizeRoutePath(new URL(href, window.location.origin).pathname);
+    if (linkRoute === currentRoute) {
       link.classList.add('nav-link--active');
       link.setAttribute('aria-current', 'page');
     }
@@ -75,34 +86,34 @@ document.addEventListener('DOMContentLoaded', async () => {
   initNavbar();
   initScrollAnimations();
 
-  const path = window.location.pathname;
+  const route = normalizeRoutePath(window.location.pathname);
 
-  // Página principal (index.html)
-  if (!path.includes('/pages/')) {
+  // Página principal (/)
+  if (route === '/') {
     const { initSchedule } = await import('./schedule.js');
     initSchedule();
   }
 
   // Página de Testimonios
-  if (path.includes('testimonios')) {
+  if (route.includes('testimonios')) {
     const { initTestimonyForm } = await import('./controllers/testimonyForm.controller.js');
     initTestimonyForm();
   }
 
   // Página de Esperanza
-  if (path.includes('esperanza')) {
+  if (route.includes('esperanza')) {
     const { initVerseView } = await import('./controllers/verseView.controller.js');
     await initVerseView();
   }
 
   // Página de Programas
-  if (path.includes('programas')) {
+  if (route.includes('programas')) {
     const { initProgramsView } = await import('./controllers/programsView.controller.js');
     initProgramsView();
   }
 
   // Página de 31 Ventanas de Gratitud
-  if (path.includes('gratitud')) {
+  if (route.includes('gratitud')) {
     const { initGratitudeView } = await import('./controllers/gratitudeView.controller.js');
     initGratitudeView();
   }
