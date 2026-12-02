@@ -48,12 +48,17 @@ function sendRedirect(res, location) {
   res.end();
 }
 
+const HASHED_ASSET_RE = /\.[0-9a-f]{8,}\.(css|js|mjs|json|avif|webp|jpe?g|png|svg|ico|woff2)$/i;
+
 function sendFile(res, filePath) {
   const ext = path.extname(filePath).toLowerCase();
   const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+  const cacheControl = HASHED_ASSET_RE.test(filePath)
+    ? 'public, max-age=31536000, immutable'
+    : 'no-cache, must-revalidate';
   res.writeHead(200, {
     'Content-Type': contentType,
-    'Cache-Control': 'no-cache'
+    'Cache-Control': cacheControl
   });
   fs.createReadStream(filePath).pipe(res);
 }

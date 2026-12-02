@@ -6,6 +6,8 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/dev-server.js",
+    "build": "node scripts/build.js",
+    "test": "node scratch/verify_clean_urls.js && node scratch/verify_dev_server.js && node scratch/verify_cache_busting.js",
     "optimizar:imagenes": "node scripts/optimizar-imagenes.js"
   },
   "devDependencies": {

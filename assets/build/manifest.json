@@ -1,0 +1,20 @@
+{
+  "assets/data/versiculos.json": "/assets/build/data/versiculos.dd55c4c586.json",
+  "assets/img/fondos/fondo_cielo_sereno.webp": "/assets/build/img/fondos/fondo_cielo_sereno.fd128153f4.webp",
+  "css/components.css": "/assets/build/css/components.b0634c8033.css",
+  "css/main.css": "/assets/build/css/main.53f0b1750c.css",
+  "css/pages.css": "/assets/build/css/pages.b71c9307c0.css",
+  "js/config/constants.js": "/assets/build/js/config/constants.417c5c74e2.js",
+  "js/controllers/gratitudeView.controller.js": "/assets/build/js/controllers/gratitudeView.controller.b012f2d500.js",
+  "js/controllers/programsView.controller.js": "/assets/build/js/controllers/programsView.controller.7a8962975b.js",
+  "js/controllers/testimonyForm.controller.js": "/assets/build/js/controllers/testimonyForm.controller.1da6eb4e26.js",
+  "js/controllers/verseView.controller.js": "/assets/build/js/controllers/verseView.controller.7c31ee14d0.js",
+  "js/data/gratitud.data.js": "/assets/build/js/data/gratitud.data.8c3553c91b.js",
+  "js/data/latamLocations.js": "/assets/build/js/data/latamLocations.2f7f101583.js",
+  "js/main.js": "/assets/build/js/main.0e0d7ee1fc.js",
+  "js/schedule.js": "/assets/build/js/schedule.695c0ff080.js",
+  "js/services/verse.service.js": "/assets/build/js/services/verse.service.419a4ea7eb.js",
+  "js/services/whatsapp.service.js": "/assets/build/js/services/whatsapp.service.639c2e41c7.js",
+  "js/utils/sanitizer.js": "/assets/build/js/utils/sanitizer.ba9772b26b.js",
+  "js/utils/validator.js": "/assets/build/js/utils/validator.f37c3a8d10.js"
+}

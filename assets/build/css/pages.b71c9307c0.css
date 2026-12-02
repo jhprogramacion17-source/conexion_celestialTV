@@ -1,0 +1,2896 @@
+/**
+ * @file pages.css
+ * @description Estilos específicos para las páginas:
+ *   1. index.html  — Página Principal
+ *   2. testimonios.html — Página de Testimonios
+ *   3. esperanza.html   — Página de Versículos
+ */
+
+/* ═══════════════════════════════════════════════════════════════
+   PÁGINA PRINCIPAL — HERO
+═══════════════════════════════════════════════════════════════ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-hero);
+  z-index: 0;
+}
+
+.hero__picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  opacity: 0.95;
+  z-index: 1;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom,
+      rgba(11, 27, 51, 0.5) 0%,
+      rgba(11, 27, 51, 0.12) 28%,
+      rgba(11, 27, 51, 0.18) 60%,
+      rgba(11, 27, 51, 0.65) 88%,
+      #0B1B33 100%);
+  z-index: 2;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding-top: var(--navbar-h);
+  padding-bottom: var(--space-12);
+}
+
+.hero__inner {
+  max-width: 860px;
+  margin-inline: auto;
+  padding-inline: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-5);
+}
+
+.hero__subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(var(--text-lg), 2.2vw, var(--text-2xl));
+  color: #F8FAFC;
+  max-width: 600px;
+  line-height: 1.65;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.8), 0 2px 24px rgba(11, 27, 51, 0.95);
+  animation: fadeIn 1s ease 0.2s both;
+  margin: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SECCIÓN — SERVICIOS DESTACADOS (Botones principales)
+═══════════════════════════════════════════════════════════════ */
+.services {
+  position: relative;
+  background: #FFFFFF;
+  padding-block: var(--space-20);
+}
+
+.services::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+}
+
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  margin-top: var(--space-12);
+}
+
+.service-card {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-10) var(--space-8);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform var(--transition-base), box-shadow var(--transition-base),
+    border-color var(--transition-base);
+  box-shadow: var(--shadow-sm);
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary);
+}
+
+.service-icon {
+  position: relative;
+  z-index: 1;
+  width: 76px;
+  height: 76px;
+  background: #EEF4FB;
+  border: 1.5px solid rgba(197, 155, 39, 0.35);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(11, 27, 51, 0.05);
+  transition: transform var(--transition-base), box-shadow var(--transition-base),
+    background var(--transition-base), border-color var(--transition-base);
+}
+
+.service-icon img,
+.service-icon svg {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  display: block;
+  stroke: var(--color-secondary);
+  fill: none;
+  stroke-width: 1.85;
+}
+
+.service-icon svg[fill="currentColor"] {
+  fill: var(--color-secondary);
+  stroke: none;
+}
+
+.service-card:hover .service-icon {
+  background: var(--color-secondary);
+  border-color: var(--color-primary);
+  transform: scale(1.08);
+}
+
+.service-card:hover .service-icon svg {
+  stroke: #FFFFFF;
+}
+
+.service-card:hover .service-icon svg[fill="currentColor"] {
+  fill: #FFFFFF;
+}
+
+.service-title {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  color: var(--color-secondary);
+}
+
+.service-desc {
+  position: relative;
+  z-index: 1;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.65;
+}
+
+.service-arrow {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  transition: gap var(--transition-fast);
+}
+
+.service-arrow svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  transition: transform var(--transition-fast);
+}
+
+.service-card:hover .service-arrow svg {
+  transform: translateX(4px);
+}
+
+.service-card:hover .service-arrow {
+  gap: var(--space-3);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SECCIÓN — ACERCA DE / INFO
+═══════════════════════════════════════════════════════════════ */
+.about {
+  background: var(--color-bg-card2);
+  padding-block: var(--space-20);
+  position: relative;
+  overflow: hidden;
+}
+
+.about::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -200px;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: rgba(197, 155, 39, 0.05);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16);
+  align-items: center;
+}
+
+.about__label {
+  display: inline-block;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-primary-dark);
+  margin-bottom: var(--space-3);
+}
+
+.about__title {
+  margin-bottom: var(--space-4);
+  color: var(--color-secondary);
+}
+
+.about__title span {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.about__desc {
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-8);
+  line-height: 1.8;
+}
+
+.about__features {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-fast), transform var(--transition-base), box-shadow var(--transition-base);
+  box-shadow: var(--shadow-sm);
+}
+
+.feature-item:hover {
+  border-color: var(--color-primary);
+  transform: translateX(6px);
+  box-shadow: var(--shadow-md);
+}
+
+.feature-icon {
+  flex-shrink: 0;
+  margin-top: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feature-icon svg {
+  width: 24px;
+  height: 24px;
+  stroke: var(--color-secondary);
+  fill: none;
+  stroke-width: 1.75;
+  display: block;
+}
+
+.feature-text strong {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-secondary);
+  margin-bottom: 2px;
+}
+
+.feature-text p {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   COMPONENTE — HORARIO DE TRANSMISIÓN (ESTADOS DINÁMICOS)
+═══════════════════════════════════════════════════════════════ */
+
+/* Animación del punto rojo pulsante */
+@keyframes pulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.75);
+  }
+
+  70% {
+    transform: scale(1.15);
+    box-shadow: 0 0 0 7px rgba(220, 38, 38, 0);
+  }
+
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);
+  }
+}
+
+/* Resplandor dorado de alta gama para la tarjeta en vivo */
+@keyframes goldGlow {
+  0% {
+    box-shadow: 0 0 18px rgba(197, 155, 39, 0.35), 0 8px 25px rgba(11, 27, 51, 0.08);
+  }
+
+  100% {
+    box-shadow: 0 0 35px rgba(197, 155, 39, 0.65), 0 12px 35px rgba(11, 27, 51, 0.15);
+  }
+}
+
+/* Tarjeta en estado base (Fondo blanco limpio) */
+.schedule-card,
+.about__schedule {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-primary);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.schedule-card:hover,
+.about__schedule:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Estado EN VIVO: Resplandor dorado */
+.schedule-card.is-live,
+.about__schedule.is-live {
+  border-color: var(--color-primary);
+  border-top-color: #DC2626;
+  box-shadow: 0 0 28px rgba(197, 155, 39, 0.45), 0 10px 30px rgba(15, 44, 89, 0.12);
+  animation: goldGlow 3s ease-in-out infinite alternate;
+}
+
+.schedule-emoji,
+.schedule-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
+
+.schedule-emoji svg,
+.schedule-icon svg {
+  width: 44px;
+  height: 44px;
+  stroke: var(--color-primary);
+  fill: none;
+  stroke-width: 1.75;
+}
+
+.schedule-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  color: var(--color-secondary);
+  margin-bottom: var(--space-4);
+}
+
+/* Único contenedor dinámico que conmuta exclusivamente entre los 2 estados */
+.schedule-card__dynamic-container {
+  margin-block: var(--space-4);
+  padding: var(--space-5) var(--space-4);
+  min-height: 125px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #FDFBF7;
+  border: 1px dashed rgba(197, 155, 39, 0.35);
+  border-radius: var(--radius-lg);
+  transition: background var(--transition-base), border-color var(--transition-base);
+}
+
+.is-live .schedule-card__dynamic-container {
+  background: rgba(220, 38, 38, 0.03);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+}
+
+/* ─── ESTADO: EN VIVO AHORA ─── */
+.schedule-state--live {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.schedule-program-name {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-secondary);
+  line-height: 1.25;
+  margin: 0;
+}
+
+/* Insignia con seudo-elemento rojo parpadeante (@keyframes pulse) */
+.schedule-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #FEF2F2;
+  color: #DC2626;
+  border: 1px solid #FECACA;
+  border-radius: var(--radius-full);
+  padding: 5px 16px;
+  font-size: var(--text-xs);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.schedule-live-badge::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: #DC2626;
+  border-radius: 50%;
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+.schedule-program-meta {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin: 0;
+  font-weight: 500;
+}
+
+/* ─── ESTADO: PRÓXIMO PROGRAMA ─── */
+.schedule-state--next {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.schedule-next-label {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-secondary);
+  letter-spacing: 0.01em;
+}
+
+.schedule-next-subtitle {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  margin: 2px 0 0 0;
+}
+
+.schedule-next-zone {
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SECCIÓN — PROGRAMAS
+═══════════════════════════════════════════════════════════════ */
+.programs {
+  background: #FFFFFF;
+  padding-block: var(--space-20);
+}
+
+.programs__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-6);
+  margin-top: var(--space-12);
+}
+
+.program-card {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  aspect-ratio: 16/9;
+}
+
+.program-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: var(--shadow-lg);
+}
+
+.program-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.program-card:hover .program-card__img {
+  transform: scale(1.07);
+}
+
+.program-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,
+      rgba(11, 27, 51, 0.95) 0%,
+      rgba(11, 27, 51, 0.45) 55%,
+      transparent 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--space-8);
+}
+
+.program-card__icon {
+  margin-bottom: var(--space-3);
+  display: inline-flex;
+}
+
+.program-card__icon svg {
+  width: 30px;
+  height: 30px;
+  stroke: var(--color-primary-light);
+  fill: none;
+  stroke-width: 1.75;
+}
+
+.program-card__title {
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  color: #FFFFFF !important;
+  margin-bottom: var(--space-2);
+}
+
+.program-card__desc {
+  font-size: var(--text-sm);
+  color: #E2E8F0 !important;
+  line-height: 1.6;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PÁGINA DE TESTIMONIOS
+═══════════════════════════════════════════════════════════════ */
+.testimonios-hero {
+  position: relative;
+  min-height: 55vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  padding-bottom: var(--space-20);
+  background: var(--color-secondary);
+}
+
+.testimonios-hero__picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.testimonios-hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.45;
+}
+
+.testimonios-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom,
+      rgba(11, 27, 51, 0.65) 0%,
+      rgba(11, 27, 51, 0.92) 100%);
+}
+
+.testimonios-hero__content {
+  position: relative;
+  z-index: 1;
+  padding-top: calc(var(--navbar-h) + var(--space-16));
+}
+
+.testimonios-intro {
+  background: #FFFFFF;
+  padding-block: var(--space-16);
+}
+
+.testimonios-intro__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16);
+  align-items: center;
+}
+
+.testimonios-intro__quote {
+  position: relative;
+  padding: var(--space-8);
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.testimonios-intro__quote::before {
+  content: '"';
+  font-family: var(--font-serif);
+  font-size: 8rem;
+  color: rgba(197, 155, 39, 0.15);
+  position: absolute;
+  top: -20px;
+  left: var(--space-6);
+  line-height: 1;
+}
+
+.quote-text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--text-xl);
+  color: var(--color-secondary);
+  line-height: 1.7;
+  position: relative;
+  z-index: 1;
+  margin-bottom: var(--space-4);
+}
+
+.quote-ref {
+  font-size: var(--text-sm);
+  color: var(--color-primary-dark);
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* Testimony Form Section */
+.testimony-form-section {
+  background: var(--color-bg);
+  padding-block: var(--space-20);
+}
+
+.testimony-form-wrap {
+  max-width: 700px;
+  margin-inline: auto;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-primary);
+  border-radius: var(--radius-xl);
+  padding: var(--space-12);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.testimony-form-wrap::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-gold);
+}
+
+.testimony-form__icon {
+  margin-bottom: var(--space-3);
+  display: flex;
+  justify-content: center;
+}
+
+.testimony-form__icon svg {
+  width: 44px;
+  height: 44px;
+  stroke: var(--color-primary);
+  fill: none;
+  stroke-width: 1.75;
+}
+
+.testimony-form__title {
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  color: var(--color-secondary);
+  margin-bottom: var(--space-2);
+}
+
+.testimony-form__sub {
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-8);
+}
+
+/* ─── Botón Enviar Testimonio (Dimensiones Responsivas y Ajuste Móvil) ─── */
+.btn-testimony-submit,
+#testimony-submit {
+  width: 100%;
+  max-width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.25rem;
+  font-size: clamp(0.85rem, 3.8vw, 1rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.03em;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  text-align: center;
+  min-height: 52px;
+  box-sizing: border-box;
+}
+
+.btn-testimony-submit span,
+#testimony-submit span {
+  display: inline-block;
+  line-height: 1.3;
+}
+
+@media (max-width: 640px) {
+
+  .btn-testimony-submit,
+  #testimony-submit {
+    padding: 0.8rem 1rem;
+    font-size: 0.88rem;
+    letter-spacing: 0.02em;
+    min-height: 48px;
+    gap: 0.45rem;
+  }
+
+  .btn-testimony-submit .btn-icon,
+  #testimony-submit .btn-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PÁGINA DE ESPERANZA — VERSÍCULO
+═══════════════════════════════════════════════════════════════ */
+.esperanza-hero {
+  position: relative;
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-block: var(--space-24);
+  text-align: center;
+  background: var(--color-secondary);
+}
+
+.esperanza-hero__bg {
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-hero);
+}
+
+.esperanza-hero__glow {
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-glow);
+}
+
+.esperanza-hero__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding-top: var(--navbar-h);
+}
+
+.esperanza-verse-section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #EEF4FB;
+  padding-block: var(--space-20);
+}
+
+.verse-section__bg {
+  position: absolute;
+  inset: -20px;
+  z-index: -1;
+  background-color: #EEF4FB;
+  background-image:
+    linear-gradient(to bottom,
+      rgba(255, 255, 255, 0.45) 0%,
+      rgba(238, 244, 251, 0.35) 100%),
+    url('/assets/build/img/fondos/fondo_cielo_sereno.fd128153f4.webp');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  will-change: transform;
+  animation: sereneSkyDrift 40s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes sereneSkyDrift {
+  0% {
+    transform: scale(1) translateY(0);
+  }
+
+  100% {
+    transform: scale(1.08) translateY(-15px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .verse-section__bg {
+    animation: none;
+    transform: none;
+    will-change: auto;
+  }
+}
+
+/* Verse Loading Skeleton */
+#verse-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-16);
+  color: var(--color-text-muted);
+}
+
+.verse-spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Verse Container */
+#verse-container {
+  max-width: 660px;
+  margin-inline: auto;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+#verse-container.verse--visible {
+  opacity: 1;
+}
+
+/* Verse Card */
+.verse-card {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: 0 12px 32px -4px rgba(11, 27, 51, 0.08), 0 4px 12px -2px rgba(11, 27, 51, 0.04);
+  position: relative;
+}
+
+.verse-card::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(197, 155, 39, 0.25);
+  border-radius: var(--radius-lg);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.verse-hero {
+  position: relative;
+  aspect-ratio: 16/7;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+}
+
+.verse-hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.verse-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom,
+      rgba(11, 27, 51, 0.3) 0%,
+      rgba(11, 27, 51, 0.85) 100%);
+  z-index: 1;
+}
+
+.verse-badge {
+  position: absolute;
+  bottom: var(--space-6);
+  left: var(--space-6);
+  z-index: 3;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-secondary);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+
+.verse-body {
+  padding: var(--space-8) var(--space-8);
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.verse-icon {
+  margin-bottom: var(--space-4);
+  display: flex;
+  justify-content: center;
+}
+
+.verse-icon svg {
+  width: 32px;
+  height: 32px;
+  stroke: var(--color-primary);
+  fill: none;
+  stroke-width: 1.8;
+}
+
+/* Category Badge (esperanza.html) */
+.category-badge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.category-badge:hover {
+  border-color: var(--color-primary);
+  background: var(--color-bg-card2);
+}
+
+.category-badge svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--color-primary);
+  fill: none;
+  stroke-width: 1.75;
+  flex-shrink: 0;
+}
+
+.verse-text {
+  margin-bottom: var(--space-6);
+}
+
+.verse-text p {
+  font-family: var(--font-serif);
+  font-size: clamp(var(--text-base), 2.2vw, var(--text-xl));
+  color: var(--color-secondary);
+  line-height: 1.7;
+  margin-bottom: var(--space-4);
+  font-style: italic;
+}
+
+.verse-cite {
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+  font-style: normal;
+  color: var(--color-primary-dark);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.verse-reflection {
+  max-width: 520px;
+  margin: 0 auto var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  background: #F8FAFC;
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  color: #334155;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+.verse-error {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: var(--text-lg);
+  padding: var(--space-12);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE — PÁGINAS
+═══════════════════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .services__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .programs__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .testimonios-intro__inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .services__grid {
+    gap: var(--space-4);
+  }
+
+  .service-card {
+    padding: var(--space-8) var(--space-5);
+  }
+
+  .verse-body {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .verse-text p {
+    font-size: var(--text-lg);
+  }
+
+  .testimony-form-wrap {
+    padding: var(--space-8) var(--space-5);
+  }
+
+  .program-card {
+    aspect-ratio: 3/2;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PÁGINA COMPLETA — PROGRAMAS (parrilla oficial)
+═══════════════════════════════════════════════════════════════ */
+.programas-hero {
+  position: relative;
+  min-height: 46vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-block: var(--space-20);
+  background: var(--color-secondary);
+  text-align: center;
+}
+
+.programas-hero__bg {
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-hero);
+  opacity: 0.95;
+}
+
+.programas-hero__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding-top: var(--navbar-h);
+}
+
+.programs-filter-wrap {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-10);
+}
+
+.programs-filter-btn {
+  padding: var(--space-2) var(--space-5);
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.programs-filter-btn:hover {
+  border-color: var(--color-primary);
+  background: #EEF4FB;
+}
+
+.programs-filter-btn.active {
+  background: var(--color-secondary);
+  color: #FFFFFF;
+  border-color: var(--color-secondary);
+  box-shadow: var(--shadow-sm);
+}
+
+.programs-parrilla-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--space-8);
+}
+
+@media (min-width: 1024px) {
+  .programs-parrilla-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .programs-parrilla-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+}
+
+/* Tarjeta Editorial de Programa */
+.program-editorial-card,
+.program-grid-item {
+  background: #FFFFFF;
+  border: 1px solid rgba(197, 155, 39, 0.25);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 4px 18px rgba(15, 44, 89, 0.06);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease;
+}
+
+.program-editorial-card:hover,
+.program-grid-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(15, 44, 89, 0.12);
+  border-color: var(--color-primary);
+}
+
+.program-editorial-card.program-card--live,
+.program-grid-item.program-card--live {
+  border-color: #DC2626;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.35), 0 12px 30px rgba(220, 38, 38, 0.15);
+}
+
+/* Cabecera Fotográfica Amplia (4:3) */
+.program-editorial-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: #0F2C59;
+}
+
+.program-editorial-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.program-editorial-card:hover .program-editorial-card__img,
+.program-grid-item:hover .program-editorial-card__img {
+  transform: scale(1.05);
+}
+
+.program-editorial-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 44, 89, 0.05) 0%, rgba(15, 44, 89, 0.55) 100%);
+  pointer-events: none;
+}
+
+/* Insignia de Categoría flotante */
+.program-editorial-card__category-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  background: rgba(11, 27, 51, 0.85);
+  color: #F8FAFC;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-full);
+  padding: 4px 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Indicador En Vivo Flotante */
+.program-card__live-indicator {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #DC2626;
+  color: #FFFFFF;
+  border-radius: var(--radius-full);
+  padding: 5px 14px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.4);
+  animation: pulseLiveBadge 2s infinite;
+}
+
+.program-card__live-indicator .live-dot {
+  background: #FFFFFF;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.4);
+}
+
+@keyframes pulseLiveBadge {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 4px 16px rgba(220, 38, 38, 0.65);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Cuerpo Tipográfico Editorial */
+.program-editorial-card__body {
+  padding: 1.75rem 1.6rem 1.85rem;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--space-3);
+}
+
+/* Línea de Metadatos */
+.program-editorial-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--color-primary-dark);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding-bottom: 2px;
+}
+
+.program-editorial-card__meta-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.program-editorial-card__schedule-text strong {
+  color: var(--color-secondary);
+  font-weight: 700;
+}
+
+/* Título Editorial de Alto Impacto */
+.program-editorial-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0F2C59;
+  line-height: 1.25;
+  margin: 0;
+  transition: color var(--transition-fast);
+}
+
+.program-editorial-card:hover .program-editorial-card__title,
+.program-grid-item:hover .program-editorial-card__title {
+  color: var(--color-primary-dark);
+}
+
+/* Conductor / Presentador */
+.program-editorial-card__host {
+  font-size: 0.88rem;
+  color: #334155;
+  background: #F8FAFC;
+  border-left: 3px solid var(--color-primary);
+  padding: 4px 10px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin: 0;
+}
+
+.program-editorial-card__host strong {
+  color: #0F2C59;
+  font-weight: 700;
+}
+
+/* Descripción Conmovedora */
+.program-editorial-card__desc {
+  font-size: 0.92rem;
+  color: #475569;
+  line-height: 1.62;
+  margin: 0;
+  flex: 1;
+}
+
+/* Botón de Acción Píldora (Pill Button) */
+.program-editorial-card__action {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.btn-pill-program {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 0.72rem 1.4rem;
+  border-radius: 9999px;
+  background: #0F2C59;
+  color: #FFFFFF;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  box-shadow: 0 4px 14px rgba(15, 44, 89, 0.18);
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.btn-pill-program:hover {
+  background: #081B38;
+  color: #FFFFFF;
+  border-color: var(--color-primary);
+  box-shadow: 0 6px 20px rgba(197, 155, 39, 0.35);
+  transform: translateY(-2px);
+}
+
+.btn-pill-program:active {
+  transform: translateY(0);
+}
+
+.pill-play-icon {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+  transition: transform 0.2s ease;
+}
+
+.btn-pill-program:hover .pill-play-icon {
+  transform: scale(1.15);
+  fill: var(--color-primary);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PÁGINA — DONACIONES
+═══════════════════════════════════════════════════════════════ */
+.donaciones-hero {
+  position: relative;
+  min-height: 46vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-block: var(--space-20);
+  background: var(--color-secondary);
+  text-align: center;
+}
+
+.donaciones-hero__bg {
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-hero);
+  opacity: 0.95;
+}
+
+.donaciones-hero__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding-top: var(--navbar-h);
+}
+
+.donaciones-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: var(--space-8);
+  margin-top: var(--space-10);
+}
+
+.donacion-card {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-primary);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.donacion-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.donacion-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: #EEF4FB;
+  border: 1.5px solid rgba(197, 155, 39, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-secondary);
+}
+
+.donacion-icon svg {
+  width: 32px;
+  height: 32px;
+  stroke: var(--color-secondary);
+  fill: none;
+  stroke-width: 1.8;
+}
+
+.donacion-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  color: var(--color-secondary);
+}
+
+.donacion-desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.donacion-box {
+  background: #F8FAFC;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  text-align: left;
+  font-size: var(--text-sm);
+}
+
+.donacion-box strong {
+  color: var(--color-secondary);
+}
+
+/* ===== PÁGINAS LEGALES ===== */
+.legal-page {
+  background: #FDFBF7;
+  padding-top: calc(var(--navbar-h) + var(--space-12));
+  padding-bottom: var(--space-20);
+  min-height: 75vh;
+}
+
+.legal-header {
+  max-width: 780px;
+  margin-inline: auto;
+  margin-bottom: var(--space-10);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid rgba(197, 155, 39, 0.4);
+  text-align: center;
+}
+
+.legal-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 4vw, 2.75rem);
+  font-weight: 700;
+  color: var(--color-secondary);
+  line-height: 1.2;
+  margin-bottom: var(--space-3);
+}
+
+.legal-updated {
+  display: inline-block;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.legal-layout {
+  max-width: 780px;
+  margin-inline: auto;
+}
+
+.legal-content {
+  max-width: 780px;
+  width: 100%;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  box-shadow: var(--shadow-sm);
+  line-height: 1.75;
+  color: var(--color-text);
+}
+
+.legal-section {
+  scroll-margin-top: calc(var(--navbar-h) + 24px);
+  margin-bottom: var(--space-8);
+}
+
+.legal-section:last-of-type {
+  margin-bottom: var(--space-6);
+}
+
+.legal-section h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  font-weight: 700;
+  color: var(--color-secondary);
+  padding-bottom: var(--space-2);
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid rgba(197, 155, 39, 0.55);
+  scroll-margin-top: calc(var(--navbar-h) + 24px);
+}
+
+.legal-section p {
+  line-height: 1.75;
+  margin-bottom: var(--space-3);
+  color: #1E293B;
+}
+
+.legal-section p:last-child {
+  margin-bottom: 0;
+}
+
+.legal-section a {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 600;
+}
+
+.legal-section a:hover {
+  color: var(--color-secondary);
+}
+
+.legal-list {
+  list-style: none;
+  padding-left: 0;
+  margin-block: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.legal-list li {
+  position: relative;
+  padding-left: 1.35rem;
+  line-height: 1.75;
+  color: #1E293B;
+}
+
+.legal-list li::before {
+  content: '';
+  position: absolute;
+  left: 0.25rem;
+  top: 0.72em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.pendiente {
+  background: #FEF3C7;
+  color: #78350F;
+  border: 1px dashed #D97706;
+  border-radius: 4px;
+  padding: 0.08em 0.38em;
+  font-weight: 600;
+}
+
+.legal-actions {
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.legal-back-top {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+/* Avisos y casilla de autorización en formularios */
+.form-helper-note {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  margin-top: 0.2rem;
+}
+
+.form-group--checkbox {
+  margin-top: var(--space-2);
+}
+
+.checkbox-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.form-checkbox {
+  width: 18px;
+  height: 18px;
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.form-checkbox.field--error {
+  outline: 2px solid var(--color-error);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.checkbox-label {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  line-height: 1.55;
+  cursor: pointer;
+}
+
+.checkbox-label a {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+.checkbox-label a:hover {
+  color: var(--color-secondary);
+}
+
+@media print {
+
+  .navbar,
+  .skip-link,
+  .footer,
+  .legal-actions {
+    display: none !important;
+  }
+
+  .legal-page {
+    background: #FFFFFF;
+    padding: 0;
+    min-height: auto;
+  }
+
+  .legal-layout {
+    max-width: 100%;
+  }
+
+  .legal-content {
+    max-width: 100%;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .legal-section h2 {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+}
+
+
+/* ===== 31 VENTANAS DE GRATITUD ===== */
+
+.gratitud-page {
+  background: #FDFBF7;
+  min-height: 100vh;
+}
+
+/* Hero Section */
+.gratitud-hero {
+  position: relative;
+  min-height: 52vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding-block: var(--space-20);
+  background: var(--color-secondary);
+  color: #FFFFFF;
+  text-align: center;
+}
+
+.gratitud-hero__bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 30%, rgba(197, 155, 39, 0.16) 0%, rgba(11, 27, 51, 0.95) 75%);
+  pointer-events: none;
+}
+
+.gratitud-hero__glow {
+  position: absolute;
+  top: -40%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(197, 155, 39, 0.22) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.gratitud-hero__content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 820px;
+  margin-inline: auto;
+  padding-top: var(--navbar-h);
+  padding-inline: var(--space-4);
+}
+
+.gratitud-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: rgba(197, 155, 39, 0.15);
+  border: 1px solid rgba(197, 155, 39, 0.45);
+  border-radius: var(--radius-full);
+  color: #F6D884;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-4);
+}
+
+.gratitud-hero__title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #FFFFFF;
+  margin-bottom: var(--space-4);
+}
+
+.gratitud-hero__title span {
+  color: var(--color-primary);
+}
+
+.gratitud-hero__subtitle {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: var(--space-6);
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.gratitud-hero__verse {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--text-sm);
+  color: #F6D884;
+  border-left: 2px solid var(--color-primary);
+  border-right: 2px solid var(--color-primary);
+  display: inline-block;
+  padding: var(--space-2) var(--space-6);
+  margin-bottom: var(--space-8);
+  background: rgba(11, 27, 51, 0.5);
+  border-radius: var(--radius-sm);
+}
+
+.gratitud-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.gratitud-hero__secondary-btn {
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #FFFFFF;
+}
+
+.gratitud-hero__secondary-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--color-primary-light);
+  color: #FFFFFF;
+}
+
+/* Barra y Tarjeta de Progreso */
+.gratitud-progress-wrapper {
+  margin-top: calc(-1 * var(--space-8));
+  position: relative;
+  z-index: 5;
+  margin-bottom: var(--space-10);
+}
+
+.gratitud-progress-card {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6) var(--space-8);
+  box-shadow: 0 16px 32px -6px rgba(11, 27, 51, 0.08), 0 4px 12px -2px rgba(11, 27, 51, 0.04);
+  max-width: 820px;
+  margin-inline: auto;
+  position: relative;
+}
+
+.gratitud-progress-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 2rem;
+  right: 2rem;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+}
+
+.gratitud-progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-3);
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.gratitud-progress-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.gratitud-progress-badge {
+  background: #FEF3C7;
+  color: #78350F;
+  border: 1px solid rgba(197, 155, 39, 0.35);
+  border-radius: var(--radius-full);
+  padding: 0.15rem 0.65rem;
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.gratitud-progress-badge.badge--complete {
+  background: #D1FAE5;
+  color: #065F46;
+  border-color: #10B981;
+}
+
+.gratitud-progress-track {
+  width: 100%;
+  height: 12px;
+  background: #E2E8F0;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  position: relative;
+}
+
+.gratitud-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--color-primary), #E0B238);
+  border-radius: var(--radius-full);
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gratitud-progress-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.btn-reset-progress {
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+
+.btn-reset-progress:hover {
+  color: var(--color-error, #DC2626);
+}
+
+/* Botón destacado para compartir la campaña */
+.gratitud-share-wrap {
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.gratitud-share-wrap__text {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.gratitud-share-btn {
+  padding: var(--space-3) var(--space-8);
+  font-size: var(--text-sm);
+  letter-spacing: 0.07em;
+  white-space: normal;
+  text-align: center;
+  box-shadow: 0 8px 22px rgba(197, 155, 39, 0.38);
+}
+
+/* Banner de Campaña / Cuenta Regresiva */
+.gratitud-campaign-banner {
+  max-width: 820px;
+  margin: 0 auto var(--space-8);
+  background: #FFFFFF;
+  border: 1px solid rgba(197, 155, 39, 0.35);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6) var(--space-8);
+  box-shadow: 0 10px 24px -6px rgba(11, 27, 51, 0.07);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.gratitud-campaign-banner--pre {
+  background: linear-gradient(135deg, #0B1B33 0%, #132C52 100%);
+  color: #FFFFFF;
+  border-color: rgba(197, 155, 39, 0.55);
+}
+
+.gratitud-campaign-banner--active {
+  background: #FCFAF5;
+  border-left: 4px solid var(--color-primary);
+}
+
+.gratitud-campaign-banner--post {
+  background: #F0FDF4;
+  border: 1px solid #86EFAC;
+  border-left: 4px solid #16A34A;
+}
+
+.gratitud-campaign-banner__copy {
+  flex: 1 1 320px;
+}
+
+.gratitud-campaign-banner__eyebrow {
+  display: inline-block;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary-dark, #9C7A1D);
+  margin-bottom: 0.35rem;
+}
+
+.gratitud-campaign-banner--pre .gratitud-campaign-banner__eyebrow {
+  color: #F6D884;
+}
+
+.gratitud-campaign-banner--post .gratitud-campaign-banner__eyebrow {
+  color: #15803D;
+}
+
+.gratitud-campaign-banner__title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+  margin-bottom: 0.35rem;
+}
+
+.gratitud-campaign-banner--pre .gratitud-campaign-banner__title {
+  color: #FFFFFF;
+}
+
+.gratitud-campaign-banner__desc {
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.gratitud-campaign-banner--pre .gratitud-campaign-banner__desc {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.gratitud-countdown {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.gratitud-countdown__item {
+  min-width: 60px;
+  padding: var(--space-3) var(--space-2);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(197, 155, 39, 0.45);
+  text-align: center;
+}
+
+.gratitud-countdown__num {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #F6D884;
+}
+
+.gratitud-countdown__label {
+  display: block;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 0.2rem;
+}
+
+/* Aviso inline para ventanas futuras */
+.gratitud-notice {
+  max-width: 680px;
+  margin: 0 auto var(--space-6);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-md);
+  background: #FEF3C7;
+  border: 1px solid #F59E0B;
+  color: #78350F;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: center;
+}
+
+.gratitud-notice[hidden] {
+  display: none;
+}
+
+/* Controles de Filtro */
+.gratitud-controls {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-8);
+  flex-wrap: wrap;
+}
+
+.gratitud-filter-btn {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.gratitud-filter-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-secondary);
+}
+
+.gratitud-filter-btn.active {
+  background: var(--color-secondary);
+  color: #FFFFFF;
+  border-color: var(--color-secondary);
+  box-shadow: 0 4px 12px rgba(11, 27, 51, 0.15);
+}
+
+/* Grilla de Ventanas */
+.gratitud-grid-container {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: 0 var(--space-4) var(--space-16);
+}
+
+.gratitud-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: var(--space-6);
+}
+
+@media (min-width: 1024px) {
+  .gratitud-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Tarjeta de Ventana */
+.gratitud-card {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 220px;
+  position: relative;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(11, 27, 51, 0.04);
+}
+
+.gratitud-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: rgba(197, 155, 39, 0.4);
+  transition: background 0.25s ease, width 0.25s ease;
+}
+
+.gratitud-card:hover,
+.gratitud-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--color-primary);
+  box-shadow: 0 14px 28px -4px rgba(197, 155, 39, 0.18), 0 6px 12px -2px rgba(11, 27, 51, 0.06);
+  outline: none;
+}
+
+.gratitud-card:hover::before,
+.gratitud-card:focus-visible::before {
+  background: var(--color-primary);
+  width: 6px;
+}
+
+.gratitud-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-3);
+}
+
+.gratitud-card__number {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-primary);
+}
+
+.gratitud-card__badges {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+}
+
+.gratitud-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-full);
+}
+
+.gratitud-badge--open {
+  background: #F1F5F9;
+  color: #475569;
+}
+
+.gratitud-badge--done {
+  background: #D1FAE5;
+  color: #065F46;
+  border: 1px solid #10B981;
+}
+
+.gratitud-badge--hoy {
+  background: var(--color-secondary);
+  color: #F6D884;
+  border: 1px solid var(--color-primary);
+  animation: pulseHoy 2s infinite ease-in-out;
+}
+
+@keyframes pulseHoy {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(197, 155, 39, 0.5);
+  }
+
+  50% {
+    box-shadow: 0 0 0 4px rgba(197, 155, 39, 0.15);
+  }
+}
+
+.gratitud-card__body {
+  flex-grow: 1;
+  margin-bottom: var(--space-4);
+}
+
+.gratitud-card__cat {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94A3B8;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.gratitud-card__title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+  line-height: 1.35;
+  margin-bottom: 0.35rem;
+}
+
+.gratitud-card__cita {
+  font-size: var(--text-xs);
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+.gratitud-card__footer {
+  border-top: 1px solid #F1F5F9;
+  padding-top: var(--space-3);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.gratitud-card__action {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-primary-dark, #9C7A1D);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.gratitud-card:hover .gratitud-card__action {
+  color: var(--color-secondary);
+  transform: translateX(3px);
+}
+
+/* Estado: Completada */
+.gratitud-card--completada {
+  background: #FAF8F2;
+  border-color: rgba(197, 155, 39, 0.3);
+}
+
+.gratitud-card--completada .gratitud-card__number {
+  color: #9C7A1D;
+  opacity: 0.85;
+}
+
+/* Estado: Hoy */
+.gratitud-card--hoy {
+  border: 2px solid var(--color-primary);
+  box-shadow: 0 8px 24px rgba(197, 155, 39, 0.18);
+}
+
+/* Estado: Bloqueada (próximos días de diciembre) */
+.gratitud-card--bloqueada {
+  background: #F8FAFC;
+  border-color: #E2E8F0;
+  opacity: 0.84;
+  cursor: not-allowed;
+}
+
+.gratitud-card--bloqueada::before {
+  background: #CBD5E1;
+}
+
+.gratitud-card--bloqueada:hover,
+.gratitud-card--bloqueada:focus-visible {
+  transform: none;
+  border-color: #CBD5E1;
+  box-shadow: 0 4px 12px rgba(11, 27, 51, 0.04);
+}
+
+.gratitud-card--bloqueada:hover::before,
+.gratitud-card--bloqueada:focus-visible::before {
+  background: #94A3B8;
+  width: 4px;
+}
+
+.gratitud-card--bloqueada .gratitud-card__number {
+  color: #64748B;
+}
+
+.gratitud-card--bloqueada:hover .gratitud-card__action {
+  color: #64748B;
+  transform: none;
+}
+
+.gratitud-badge--locked {
+  background: #E2E8F0;
+  color: #475569;
+}
+
+/* Modal Devocional de Gratitud */
+.gratitud-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 27, 51, 0.82);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.gratitud-modal-backdrop[hidden] {
+  display: none;
+}
+
+.gratitud-modal-backdrop.modal--open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.gratitud-modal-box {
+  background: #FFFFFF;
+  border-radius: var(--radius-xl);
+  max-width: 680px;
+  width: 100%;
+  max-height: 90vh;
+  max-height: calc(100dvh - 2rem);
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(20px);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(197, 155, 39, 0.3);
+}
+
+.gratitud-modal-backdrop.modal--open .gratitud-modal-box {
+  transform: translateY(0);
+}
+
+.gratitud-modal-header {
+  padding: var(--space-5) var(--space-8);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-shrink: 0;
+  background: #FFFFFF;
+  z-index: 10;
+}
+
+.gratitud-modal-header-info {
+  padding-right: var(--space-4);
+}
+
+.gratitud-modal-badge {
+  display: inline-block;
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--color-primary-dark, #9C7A1D);
+  margin-bottom: 0.25rem;
+}
+
+.gratitud-modal-title {
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+  line-height: 1.25;
+}
+
+.gratitud-modal-close {
+  background: #F1F5F9;
+  border: none;
+  font-size: 1.4rem;
+  line-height: 1;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.gratitud-modal-close:hover {
+  background: #E2E8F0;
+  color: var(--color-secondary);
+}
+
+.gratitud-modal-body {
+  padding: var(--space-6) var(--space-8) var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  overflow-y: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+
+.gratitud-modal-body>* {
+  flex-shrink: 0;
+}
+
+/* Caja de Versículo */
+.gratitud-verse-box {
+  background: #FCFAF5;
+  border: 1px solid rgba(197, 155, 39, 0.35);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  padding: var(--space-5) var(--space-6);
+  position: relative;
+}
+
+.gratitud-verse-text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.65;
+  color: var(--color-secondary);
+  margin-bottom: var(--space-3);
+}
+
+.gratitud-verse-cita {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-primary-dark, #9C7A1D);
+  text-align: right;
+  margin: 0;
+}
+
+/* Secciones de Reflexión, Oración y Reto */
+.gratitud-section-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.gratitud-section-title {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.gratitud-section-text {
+  font-size: var(--text-sm);
+  line-height: 1.75;
+  color: #334155;
+  margin: 0;
+}
+
+.gratitud-prayer-box {
+  background: rgba(11, 27, 51, 0.03);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+  border: 1px dashed rgba(11, 27, 51, 0.15);
+}
+
+.gratitud-prayer-box .gratitud-section-text {
+  font-style: italic;
+  color: #1E293B;
+}
+
+.gratitud-challenge-box {
+  background: #FEF3C7;
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid #FCD34D;
+}
+
+.gratitud-challenge-box .gratitud-section-title {
+  color: #78350F;
+}
+
+.gratitud-challenge-box .gratitud-section-text {
+  color: #92400E;
+  font-weight: 500;
+}
+
+/* Acciones del Modal */
+.gratitud-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
+.btn-toggle-completar {
+  flex-grow: 1;
+  background: var(--color-primary);
+  color: #FFFFFF;
+  border: none;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.btn-toggle-completar:hover {
+  background: var(--color-primary-dark, #9C7A1D);
+}
+
+.btn-toggle-completar.btn-toggle--done {
+  background: #059669;
+}
+
+.btn-toggle-completar.btn-toggle--done:hover {
+  background: #047857;
+}
+
+.btn-share-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: #25D366;
+  color: #FFFFFF;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.btn-share-wa:hover {
+  background: #1EBE5D;
+  color: #FFFFFF;
+}
+
+.btn-copy-devo {
+  background: #F1F5F9;
+  border: 1px solid var(--color-border);
+  color: var(--color-secondary);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-copy-devo:hover {
+  background: #E2E8F0;
+}
+
+.btn-copy-devo.btn--copied {
+  background: #D1FAE5;
+  color: #065F46;
+  border-color: #10B981;
+}
+
+/* Badge indicador de nota en el diario */
+.gratitud-badge--diary {
+  background: rgba(11, 27, 51, 0.08);
+  color: var(--color-secondary);
+  border: 1px solid rgba(11, 27, 51, 0.16);
+}
+
+/* Mi Diario de Gratitud dentro del modal */
+.diario-gratitud {
+  padding: var(--space-5) var(--space-6);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(145deg, #0B1B33 0%, #10284b 100%);
+  border: 1px solid rgba(214, 180, 92, 0.45);
+  color: #FFFFFF;
+}
+
+.diario-gratitud__header {
+  margin-bottom: var(--space-4);
+}
+
+.diario-gratitud__title {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #E2BD63;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: 0.25rem;
+}
+
+.diario-gratitud__day-tag {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.12rem 0.55rem;
+  border-radius: var(--radius-full);
+  background: rgba(226, 189, 99, 0.18);
+  color: #F6D884;
+  border: 1px solid rgba(226, 189, 99, 0.4);
+}
+
+.diario-gratitud__subtitle {
+  font-size: var(--text-xs);
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0;
+}
+
+.diario-gratitud__field {
+  margin-top: var(--space-3);
+}
+
+.diario-gratitud__label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: #F4D98C;
+}
+
+.diario-gratitud__textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid #D6B45C;
+  background: #FFFFFF;
+  color: var(--color-secondary);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  resize: vertical;
+  min-height: 76px;
+}
+
+.diario-gratitud__textarea:focus {
+  outline: 2px solid #F6D884;
+  outline-offset: 2px;
+}
+
+.diario-gratitud__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.diario-gratitud__btn {
+  flex: 1 1 190px;
+  padding: 0.8rem var(--space-4);
+  border: 0;
+  border-radius: var(--radius-md);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+  text-align: center;
+}
+
+.diario-gratitud__btn--primary {
+  background: #C49B3C;
+  color: #FFFFFF;
+}
+
+.diario-gratitud__btn--primary:hover {
+  background: #D4AC4C;
+  transform: translateY(-1px);
+}
+
+.diario-gratitud__btn--secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: #F6D884;
+  border: 1px solid rgba(214, 180, 92, 0.45);
+}
+
+.diario-gratitud__btn--secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.diario-gratitud__status {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: #F4D98C;
+  min-height: 1.2em;
+}
+
+/* Footer del Modal (Navegación Día Anterior / Siguiente) */
+.gratitud-modal-footer {
+  padding: var(--space-4) var(--space-8);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+  background: #FAF8F5;
+  border-bottom-left-radius: var(--radius-xl);
+  border-bottom-right-radius: var(--radius-xl);
+}
+
+.btn-nav-dia {
+  background: none;
+  border: 1px solid var(--color-border);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-nav-dia:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  background: #FFFFFF;
+  color: var(--color-primary-dark);
+}
+
+.btn-nav-dia:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.gratitud-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: var(--space-12);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 640px) {
+  .gratitud-campaign-banner {
+    padding: var(--space-5);
+  }
+
+  .gratitud-countdown {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .gratitud-countdown__item {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .gratitud-modal-header {
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .gratitud-modal-body {
+    padding: var(--space-5) var(--space-5) var(--space-6);
+  }
+
+  .gratitud-modal-footer {
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .gratitud-progress-card {
+    padding: var(--space-5) var(--space-5);
+  }
+}
