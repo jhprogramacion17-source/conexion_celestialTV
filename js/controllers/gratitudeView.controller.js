@@ -133,6 +133,8 @@ export class GratitudeController {
 
     // Mi Diario de Gratitud
     this.diaryDayTag = document.getElementById('diario-dia-tag');
+    this.diaryThanksLabel = document.getElementById('label-diario-agradezco');
+    this.diaryLearnedLabel = document.getElementById('label-diario-aprendi');
     this.diaryThanks = document.getElementById('agradezco');
     this.diaryLearned = document.getElementById('aprendi');
     this.diaryStatus = document.getElementById('estadoDiario');
@@ -611,9 +613,16 @@ export class GratitudeController {
   loadDiaryForDay(diaNumber) {
     const diary = this.loadDiary();
     const registro = diary[diaNumber] || {};
+    const dayData = this.days.find((d) => d.dia === diaNumber);
 
     if (this.diaryDayTag) {
       this.diaryDayTag.textContent = `Día ${diaNumber}`;
+    }
+    if (this.diaryThanksLabel) {
+      this.diaryThanksLabel.textContent = dayData?.preguntaAgradezco || 'Hoy quiero agradecer a Dios por...';
+    }
+    if (this.diaryLearnedLabel) {
+      this.diaryLearnedLabel.textContent = dayData?.preguntaAprendi || '¿Qué aprendí hoy de Dios?';
     }
     if (this.diaryThanks) {
       this.diaryThanks.value = registro.agradezco || '';

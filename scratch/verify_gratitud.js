@@ -19,13 +19,57 @@ const rootDir = path.resolve(__dirname, '..');
 
 console.log('--- VERIFICACIÓN INTEGRAL: 31 VENTANAS DE GRATITUD ---');
 
-// 1. Verificar datos de gratitud
-assert.equal(GRATITUD_DAYS.length, 31, 'Debe haber exactamente 31 días');
-for (let i = 1; i <= 31; i++) {
-  const item = GRATITUD_DAYS.find(d => d.dia === i);
-  assert.ok(item && item.titulo && item.cita && item.versiculo && item.reflexion && item.oracion && item.reto, `Día ${i} completo`);
+// 0. Verificar respaldo previo
+for (const backupFile of ['gratitud.data.js', 'gratitud.html', 'gratitudeView.controller.js']) {
+  assert.ok(fs.existsSync(path.join(rootDir, '_originales/gratitud_v1', backupFile)), `Respaldo existe: ${backupFile}`);
 }
-console.log('✓ Todos los 31 días completos en gratitud.data.js.');
+console.log('✓ Respaldo en _originales/gratitud_v1/ verificado.');
+
+// 1. Verificar datos de gratitud y programación temática exacta
+const expectedCalendar = [
+  [1, 'Gracias por el regalo de la vida', 'Lamentaciones 3:22-23'],
+  [2, 'Gracias por quienes caminaron conmigo', 'Eclesiastés 4:9-10'],
+  [3, 'Gracias por mi hogar', 'Josué 24:15'],
+  [4, 'Gracias por el cuidado de Dios', 'Salmo 121:5-8'],
+  [5, 'Gracias por las pequeñas bendiciones', 'Salmo 103:2'],
+  [6, 'Gracias por la salud y la fortaleza', 'Isaías 40:29'],
+  [7, 'Gracias por el alimento de cada día', 'Mateo 6:11'],
+  [8, 'Gracias por las nuevas oportunidades', 'Isaías 43:19'],
+  [9, 'Gracias por las puertas que se cerraron', 'Romanos 8:28'],
+  [10, 'Gracias por las lecciones difíciles', 'Santiago 1:2-4'],
+  [11, 'Gracias por el perdón que restaura', '1 Juan 1:9'],
+  [12, 'Gracias por mi familia', 'Salmo 127:3'],
+  [13, 'Gracias por la amistad sincera', 'Proverbios 17:17'],
+  [14, 'Gracias por la belleza de la creación', 'Salmo 19:1'],
+  [15, 'Gracias porque Dios provee', 'Filipenses 4:19'],
+  [16, 'Gracias porque puedo hablar contigo, Señor', 'Jeremías 33:3'],
+  [17, 'Gracias por tu Palabra que me guía', 'Salmo 119:105'],
+  [18, 'Gracias por las nuevas oportunidades de comenzar', '2 Corintios 5:17'],
+  [19, 'Gracias por las fuerzas en medio de la prueba', 'Filipenses 4:13'],
+  [20, 'Gracias por mi familia de la fe', 'Hebreos 10:24-25'],
+  [21, 'Gracias por la oportunidad de servir', 'Gálatas 5:13'],
+  [22, 'Gracias por los sueños que puedo poner en tus manos', 'Proverbios 16:3'],
+  [23, 'Gracias por escuchar mis oraciones', '1 Juan 5:14'],
+  [24, 'Gracias por la paz que viene de ti', 'Juan 14:27'],
+  [25, 'Gracias por el regalo de Jesús', 'Lucas 2:10-11'],
+  [26, 'Gracias por tu amor incondicional', 'Romanos 8:38-39'],
+  [27, 'Gracias por el regalo de la salvación', 'Efesios 2:8-9'],
+  [28, 'Gracias porque puedo vivir por fe', 'Hebreos 11:1'],
+  [29, 'Gracias por tu fidelidad durante este año', 'Salmo 89:1'],
+  [30, 'Gracias por la bendita esperanza de tu regreso', 'Juan 14:1-3'],
+  [31, 'Gracias por un nuevo comienzo contigo', 'Filipenses 3:13-14']
+];
+
+assert.equal(GRATITUD_DAYS.length, 31, 'Debe haber exactamente 31 días');
+for (const [dia, titulo, cita] of expectedCalendar) {
+  const item = GRATITUD_DAYS.find(d => d.dia === dia);
+  assert.ok(item, `Debe existir el día ${dia}`);
+  assert.equal(item.titulo, titulo, `Título día ${dia}`);
+  assert.equal(item.cita, cita, `Cita día ${dia}`);
+  assert.ok(item.categoria && item.versiculo && item.reflexion && item.oracion && item.reto, `Campos devocionales completos día ${dia}`);
+  assert.ok(item.preguntaAgradezco && item.preguntaAprendi, `Preguntas del diario completas día ${dia}`);
+}
+console.log('✓ Los 31 días cumplen títulos, citas, reflexiones, oraciones, retos y preguntas del diario.');
 
 // 2. Verificar páginas HTML y CSS
 const htmlPages = [
@@ -161,6 +205,8 @@ const elements = {
   'modal-gratitud-prev': createMockElement('modal-gratitud-prev'),
   'modal-gratitud-next': createMockElement('modal-gratitud-next'),
   'diario-dia-tag': createMockElement('diario-dia-tag'),
+  'label-diario-agradezco': createMockElement('label-diario-agradezco'),
+  'label-diario-aprendi': createMockElement('label-diario-aprendi'),
   'agradezco': { ...createMockElement('agradezco'), value: '' },
   'aprendi': { ...createMockElement('aprendi'), value: '' },
   'estadoDiario': createMockElement('estadoDiario'),
@@ -225,12 +271,27 @@ ctrl.openModal(30);
 assert.ok(!elements['gratitud-modal'].hasAttribute('hidden'), 'El 30 de dic SÍ abre el día 30');
 assert.equal(
   elements['modal-gratitud-reto'].textContent,
-  'Sal al atardecer o mira al cielo y dile a Jesús: "Señor, anhelo tu regreso en gloria y majestad".',
+  'Sal al atardecer o mira al cielo y dile a Jesús: "Señor, anhelo tu regreso y pongo mi esperanza en tu promesa".',
   'El reto práctico del día 30 aparece completo'
 );
 assert.equal(modalBodyMock.scrollTop, 0, 'El cuerpo del modal reinicia su scroll al abrir');
 ctrl.closeModal();
 console.log('✓ Simulación DOM 30 dic 2026 y reto completo verificados.');
+
+// Verificar apertura de todas las 31 ventanas en fin de mes (31 de diciembre)
+simulatedNow = new Date(2026, 11, 31, 18, 0, 0, 0);
+ctrl.refreshState();
+for (const [dia, titulo, cita] of expectedCalendar) {
+  ctrl.openModal(dia);
+  assert.ok(!elements['gratitud-modal'].hasAttribute('hidden'), `Ventana ${dia} debe abrirse`);
+  assert.equal(elements['modal-gratitud-dia'].textContent, `Día ${dia} · ${titulo}`);
+  assert.equal(elements['modal-gratitud-cita'].textContent, cita);
+  const dayData = GRATITUD_DAYS.find(d => d.dia === dia);
+  assert.equal(elements['label-diario-agradezco'].textContent, dayData.preguntaAgradezco);
+  assert.equal(elements['label-diario-aprendi'].textContent, dayData.preguntaAprendi);
+  ctrl.closeModal();
+}
+console.log('✓ Apertura verificada de las 31 ventanas (día, título, cita y preguntas del diario).');
 
 // Simular fin de mes (1 de enero de 2027)
 simulatedNow = new Date(2027, 0, 1, 9, 0, 0, 0);
@@ -298,9 +359,9 @@ assert.ok(elements['estadoDiario'].textContent.startsWith('Registro guardado el 
 // Probar exportación y descarga del diario
 const exportTxt = buildDiaryExportText(GRATITUD_DAYS, savedDiary);
 assert.ok(exportTxt.includes('MI DIARIO DE GRATITUD'));
-assert.ok(exportTxt.includes('DÍA 5 — Provisión Segura en Todo Tiempo'));
+assert.ok(exportTxt.includes('DÍA 5 — Gracias por las pequeñas bendiciones'));
 assert.ok(exportTxt.includes('Por la salud de mi familia'));
-assert.ok(exportTxt.includes('DÍA 1 — El Don de la Vida\nAgradezco a Dios por: Sin registro'));
+assert.ok(exportTxt.includes('DÍA 1 — Gracias por el regalo de la vida\nAgradezco a Dios por: Sin registro'));
 
 const origCreateObjectURL = URL.createObjectURL;
 const origRevokeObjectURL = URL.revokeObjectURL;
